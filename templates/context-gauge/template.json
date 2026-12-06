@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "context-gauge",
+    "name": "Context Gauge",
+    "version": "1.1.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Draws the context window as a live block gauge, so the remaining room is visible before it becomes urgent.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "CONTEXT {contextPercent}% // {modelName}",
+        "state": "[{contextBar}] {contextCompact}/{contextLimitCompact} tok",
+        "largeImageText": "{contextPercent}% context window",
+        "smallImageText": "{contextCompact} tok",
+        "byState": {
+            "Waiting for command": {
+                "details": "CONTEXT {contextPercent}% // parked",
+                "state": "[{contextBar}] {contextCompact} tok retained"
+            },
+            "Working": {
+                "details": "CONTEXT {contextPercent}% // active",
+                "state": "[{contextBar}] {contextCompact}/{contextLimitCompact} tok"
+            },
+            "Thinking": {
+                "details": "CONTEXT {contextPercent}% // reasoning",
+                "state": "[{contextBar}] {contextCompact} tok in view"
+            },
+            "Typing": {
+                "details": "CONTEXT {contextPercent}% // writing",
+                "state": "[{contextBar}] {promptsCompact} prompts deep"
+            },
+            "Asking": {
+                "details": "CONTEXT {contextPercent}% // paused",
+                "state": "[{contextBar}] input needed · {mode}"
+            },
+            "Compaction": {
+                "details": "CONTEXT {contextPercent}% // trimming",
+                "state": "[{contextBar}] {contextFullCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "CONTEXT // OpenCode",
+            "state": "[{contextBar}] no window loaded"
+        },
+        "home": {
+            "details": "CONTEXT // OpenCode",
+            "state": "[{contextBar}] waiting for session"
+        }
+    }
+}

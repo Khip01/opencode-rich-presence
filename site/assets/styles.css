@@ -1,0 +1,2454 @@
+:root {
+    color-scheme: light dark;
+
+    --bg: #fbfbf9;
+    --surface: #f3f4ef;
+    --text: #14171a;
+    --muted: #5b626b;
+    --faint: #8a9099;
+    --rule: #e2e3dc;
+    --rule-strong: #c9cbc3;
+    --accent: #1c4ed8;
+    --accent-soft: #e8edfb;
+
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+    --s7: 48px;
+    --s8: 64px;
+    --s9: 96px;
+
+    --rail: 232px;
+    --topbar: 52px;
+    --measure: 68ch;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e0f11;
+        --surface: #16181b;
+        --text: #e9eae6;
+        --muted: #a0a6ad;
+        --faint: #767c84;
+        --rule: #26292d;
+        --rule-strong: #3a3f45;
+        --accent: #9cb8ff;
+        --accent-soft: #1a2235;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Every clickable thing must show the pointer. Elements that opt out with a
+   different cursor (help, not-allowed) override this later in the file. */
+button,
+a,
+select,
+label,
+summary,
+[role="button"],
+[role="tab"] {
+    cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--topbar) + var(--s4));
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(520px circle at var(--pointer-x, 50%) var(--pointer-y, 12%), color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%),
+        var(--bg);
+    color: var(--text);
+    font: 400 15px/1.65 var(--sans);
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+    background-attachment: fixed;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+    body {
+        background: var(--bg);
+    }
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.skip {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    left: var(--s4);
+    padding: var(--s2) var(--s3);
+    position: absolute;
+    top: -100px;
+    z-index: 30;
+}
+
+.skip:focus {
+    top: var(--s4);
+}
+
+.visually-hidden {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+/* Hidden from view but readable by script. Unlike .visually-hidden this keeps
+   the text intact, so the copy button can copy the whole instruction block. */
+.copy-source {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: pre-wrap;
+    width: 1px;
+}
+
+/* Layout
+   The rail is a grid item. Without align-items:start the item stretches to
+   the full page height and position:sticky has nothing to stick against. */
+
+.shell {
+    align-items: start;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+.rail {
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s7);
+    height: 100dvh;
+    overflow-y: auto;
+    padding: var(--s6) var(--s5) var(--s5);
+    position: sticky;
+    top: 0;
+}
+
+.rail-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+}
+
+.wordmark {
+    align-items: center;
+    color: var(--text);
+    display: inline-flex;
+    font: 500 13px/1.4 var(--mono);
+    gap: var(--s2);
+    letter-spacing: -0.01em;
+}
+
+.rail-mark {
+    border-radius: 4px;
+    display: block;
+    flex: 0 0 auto;
+    height: 18px;
+    width: 18px;
+}
+
+.wordmark:hover {
+    text-decoration: none;
+}
+
+.rail-kind {
+    color: var(--faint);
+    font: 400 11px/1.4 var(--mono);
+}
+
+.rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-label {
+    color: var(--faint);
+    font: 400 11px/1.4 var(--mono);
+    margin: var(--s4) 0 var(--s1);
+}
+
+.nav-label:first-child {
+    margin-top: 0;
+}
+
+.rail-nav a {
+    border-radius: 3px;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-left: calc(var(--s2) * -1);
+    padding: 3px var(--s2);
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.rail-nav a:hover {
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.rail-nav a[aria-current="page"] {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.rail-nav a.is-active {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.rail-foot {
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font: 400 11.5px/1.7 var(--mono);
+    margin-top: auto;
+    padding-top: var(--s4);
+}
+
+.rail-foot p {
+    margin: 0 0 var(--s3);
+}
+
+.rail-note {
+    color: var(--faint);
+    max-width: 26ch;
+}
+
+.column {
+    min-width: 0;
+}
+
+.topbar {
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    height: var(--topbar);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.topbar-inner {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    max-width: calc(640px + var(--s8) * 2);
+    padding: 0 clamp(var(--s5), 4vw, var(--s7));
+    width: 100%;
+}
+
+.progress {
+    background: var(--accent);
+    bottom: -1px;
+    height: 1px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    will-change: transform;
+}
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+    .topbar {
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+    }
+}
+
+.crumbs {
+    color: var(--muted);
+    font: 400 12px/1 var(--mono);
+}
+
+.topbar-links {
+    display: flex;
+    gap: var(--s4);
+}
+
+.topbar-links a {
+    color: var(--muted);
+    font: 400 12px/1 var(--mono);
+    transition: color 150ms var(--ease);
+}
+
+.topbar-links a:hover {
+    color: var(--text);
+}
+
+.content {
+    margin: 0 auto;
+    max-width: calc(640px + var(--s8) * 2);
+    padding: var(--s8) clamp(var(--s5), 4vw, var(--s7)) var(--s9);
+}
+
+/* The catalog uses a fixed-width Discord preview per card, so its page needs
+   room for two 467px cards side by side. The home page keeps the narrower
+   reading column. */
+.page-templates .content {
+    max-width: calc(1440px + var(--s8) * 2);
+    padding-inline: clamp(var(--s4), 2vw, var(--s6));
+    padding-top: var(--s5);
+}
+
+/* Typography */
+
+h1,
+h2,
+h3 {
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.9rem, 1.2rem + 2.1vw, 2.9rem);
+    max-width: 22ch;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.012em;
+    margin-bottom: var(--s3);
+}
+
+p {
+    color: var(--muted);
+    margin: 0 0 var(--s4);
+    max-width: var(--measure);
+}
+
+.intro {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--s7);
+    padding-bottom: var(--s7);
+}
+
+.lede {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: var(--s4);
+    max-width: 58ch;
+}
+
+/* Catalog workspace */
+
+.template-workspace {
+    background: color-mix(in srgb, var(--surface) 24%, var(--bg));
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin-bottom: var(--s8);
+    min-height: 0;
+    overflow: visible;
+}
+
+.template-workspace-head {
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: var(--s6);
+    justify-content: space-between;
+    padding: var(--s4) var(--s6);
+}
+
+.template-workspace-title h1 {
+    font-size: clamp(1.55rem, 1.1rem + 1.3vw, 2.15rem);
+    max-width: none;
+}
+
+.workspace-kicker {
+    color: var(--faint);
+    display: block;
+    font: 400 10.5px/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    margin-bottom: var(--s2);
+    text-transform: uppercase;
+}
+
+.template-workspace-head-tools {
+    align-items: end;
+    display: flex;
+    gap: var(--s4);
+}
+
+.template-workspace-head-tools .field input {
+    min-width: 240px;
+}
+
+.template-workspace-head-tools .field select {
+    min-width: 150px;
+}
+
+.template-workspace-head-tools .filters {
+    margin: 0;
+}
+
+.template-workspace-head-tools .status {
+    margin: 0 0 3px;
+    white-space: nowrap;
+}
+
+.template-workspace-head-tools .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+}
+
+.template-workspace-body {
+    display: block;
+}
+
+.template-workspace-body.has-detail {
+    display: block;
+}
+
+.template-browser {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: visible;
+}
+
+.template-browser .tpl-list-grid {
+    align-content: start;
+    grid-auto-rows: max-content;
+    overflow: visible;
+    padding: var(--s5) var(--s5) var(--s3);
+    scrollbar-gutter: auto;
+}
+
+.template-browser .tpl-list-grid .template-discord-preview {
+    width: 467px;
+}
+
+.template-browser .tpl-list-grid .tpl-item > .tpl-body,
+.template-browser .tpl-list-grid .tpl-item > .tpl-inspect,
+.template-browser .tpl-list-grid .tpl-item > .tpl-marks,
+.template-browser .tpl-list-grid .tpl-item > .tpl-actions {
+    width: calc(100% - var(--s4) * 2);
+}
+
+.template-browser .tpl-list-grid .preview-shell {
+    justify-self: center;
+}
+
+.preview-shell {
+    height: 258px;
+    max-width: 100%;
+    overflow: visible;
+    position: relative;
+    width: min(100%, 467px);
+}
+
+.preview-shell > .discord-profile-preview {
+    max-width: none;
+    width: 467px;
+}
+
+@media (min-width: 640px) {
+    .template-browser .tpl-list-grid .tpl-item {
+        align-items: center;
+    }
+}
+
+.template-browser .tpl-list-grid .tpl-item {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.template-browser .tpl-list-grid .tpl-item {
+    min-height: 0;
+}
+
+.template-browser .pagination {
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    flex: 0 0 auto;
+    margin: 0;
+    min-height: 58px;
+    padding: var(--s3) var(--s4);
+}
+
+.template-workspace > .pagination {
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    flex: 0 0 auto;
+    margin: 0;
+    min-height: 58px;
+    padding: var(--s3) var(--s4);
+}
+
+.template-workspace .pagination {
+    margin-top: 0;
+}
+
+.template-detail {
+    background: var(--surface);
+    border-left: 1px solid var(--rule);
+    min-width: 0;
+    overflow: auto;
+    padding: 0 0 var(--s5);
+    scrollbar-gutter: stable;
+}
+
+@container (min-width: 640px) {
+    .template-workspace-body:not(.has-detail) .template-browser .tpl-list-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-inline: var(--s3);
+    }
+
+    .template-workspace-body.has-detail .template-browser .tpl-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-inline: var(--s3);
+    }
+}
+
+@container (min-width: 1100px) {
+    .template-workspace-body.has-detail {
+        column-gap: var(--s4);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+    }
+
+}
+
+@container (min-width: 1260px) {
+    .template-workspace-body.has-detail {
+        grid-template-columns: minmax(0, 1fr) 420px;
+    }
+
+    .template-workspace-body.has-detail .template-browser .tpl-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 760px) and (max-width: 1259px) {
+    .template-workspace-body:not(.has-detail) .template-browser .tpl-list-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1260px) {
+    .template-workspace {
+        height: min(820px, calc(100dvh - var(--topbar) - var(--s5)));
+        min-height: 620px;
+        overflow: hidden;
+    }
+
+    .template-workspace-body {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .template-workspace-body.has-detail {
+        min-height: 0;
+    }
+
+    .template-workspace-body:not(.has-detail) .template-browser,
+    .template-workspace-body.has-detail .template-browser {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .template-workspace-body:not(.has-detail) .template-browser .tpl-list-grid,
+    .template-workspace-body.has-detail .template-browser .tpl-list-grid {
+        height: 100%;
+        min-height: 0;
+        overflow: auto;
+    }
+}
+
+.template-detail-head {
+    align-items: start;
+    display: flex;
+    gap: var(--s3);
+    justify-content: space-between;
+    margin-bottom: var(--s5);
+    padding: var(--s5) var(--s4) 0;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+/* The detail header stays reachable while the body scrolls, because it holds
+   the close button. It shrinks once the content is scrolled so it does not
+   eat the panel, and returns to full height near the top. */
+.template-detail-head {
+    background: var(--surface);
+    transition: margin-bottom 180ms var(--ease), padding-top 180ms var(--ease);
+}
+
+.template-detail.is-scrolled .template-detail-head {
+    margin-bottom: var(--s3);
+    padding-top: var(--s3);
+}
+
+.template-detail.is-scrolled .template-detail-head .workspace-kicker {
+    display: none;
+}
+
+.template-detail-head h2 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.icon-button {
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    font: 400 20px/1 var(--sans);
+    height: 30px;
+    padding: 0;
+    width: 30px;
+}
+
+.icon-button:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.template-detail-preview {
+    margin-bottom: var(--s5);
+}
+
+.template-detail-content > :not(.template-detail-preview) {
+    margin-left: var(--s4);
+    margin-right: var(--s4);
+}
+
+.template-detail-preview .template-discord-preview {
+    max-width: 100%;
+    width: 100%;
+}
+
+.template-detail-preview .preview-shell {
+    width: 100%;
+}
+
+.template-detail .tpl-title {
+    font-size: 1.1rem;
+}
+
+.template-detail .tpl-desc {
+    max-width: none;
+}
+
+.template-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s4) 0 var(--s2);
+}
+
+.template-detail-actions .action-button {
+    background: color-mix(in srgb, var(--surface) 65%, var(--bg));
+    border-color: var(--rule-strong);
+    color: var(--muted);
+}
+
+.template-detail-actions .action-button:hover {
+    color: var(--text);
+}
+
+.template-detail-actions .action-button.is-copied {
+    background: #2e7d5b;
+    border-color: #65d39a;
+    color: #f1fff7;
+}
+
+.template-action-help,
+.template-source-help {
+    color: var(--faint);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.template-action-help {
+    margin: 0;
+}
+
+.replacement-examples {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+}
+
+.replacement-examples h3 {
+    color: var(--text);
+    font-size: 0.92rem;
+    margin-bottom: var(--s2);
+}
+
+.replacement-help {
+    color: var(--faint);
+    font-size: 12px;
+    margin-bottom: var(--s3);
+}
+
+.replacement-list {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    list-style: none;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.replacement-row {
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+}
+
+.replacement-row:last-child {
+    border-bottom: 0;
+}
+
+.replacement-row code {
+    background: transparent;
+    font-size: 11px;
+    padding: 0;
+}
+
+.replacement-var {
+    color: var(--accent);
+}
+
+.replacement-arrow {
+    color: var(--faint);
+    font: 400 12px/1 var(--mono);
+}
+
+.replacement-status {
+    color: var(--faint);
+    font: 400 10px/1.2 var(--mono);
+    margin-left: auto;
+}
+
+.template-detail-code {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+}
+
+.template-detail-code h3 {
+    color: var(--text);
+    font-size: 0.95rem;
+    margin: 0 0 var(--s2);
+}
+
+.template-source-help {
+    margin-bottom: var(--s3);
+}
+
+.template-detail-code .json-code {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--text);
+    font: 400 11px/1.6 var(--mono);
+    margin: 0;
+    max-height: 360px;
+    overflow: auto;
+    padding: var(--s3);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* The sidebar column is narrow, so the inline source preview stays scrollable
+   and a wide button opens the same JSON in a roomy dialog. */
+.json-open-button {
+    justify-content: center;
+    margin-top: var(--s3);
+    min-height: 40px;
+    width: 100%;
+}
+
+.json-dialog {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    color: var(--text);
+    max-height: min(90vh, 900px);
+    max-width: min(1100px, calc(100vw - var(--s4) * 2));
+    overflow: auto;
+    padding: var(--s5);
+    width: min(1100px, calc(100vw - var(--s4) * 2));
+}
+
+.json-dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+.json-dialog-head {
+    align-items: start;
+    display: flex;
+    gap: var(--s4);
+    justify-content: space-between;
+    margin-bottom: var(--s4);
+}
+
+.json-dialog-head h2 {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.json-code-large {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font: 400 12px/1.65 var(--mono);
+    margin: 0;
+    max-height: 62vh;
+    overflow: auto;
+    padding: var(--s4);
+    white-space: pre;
+}
+
+.json-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s4);
+}
+
+.json-key {
+    color: #8ab4f8;
+}
+
+.json-string {
+    color: #a8d8a8;
+}
+
+.json-number {
+    color: #e8b86d;
+}
+
+.json-literal {
+    color: #d7a5f5;
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s5);
+}
+
+.button {
+    align-items: center;
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    color: var(--text);
+    display: inline-flex;
+    font-size: 13px;
+    gap: var(--s2);
+    min-height: 34px;
+    padding: 0 13px;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), opacity 150ms var(--ease);
+}
+
+.button:hover {
+    border-color: var(--text);
+    text-decoration: none;
+}
+
+.button.primary {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.button.primary:hover {
+    opacity: 0.88;
+}
+
+.button.is-copied {
+    background: #2e7d5b;
+    border-color: #65d39a;
+    color: #f1fff7;
+}
+
+.block {
+    --section-top: calc(var(--topbar) + var(--s4));
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: minmax(110px, 0.27fr) minmax(0, 0.73fr);
+    column-gap: var(--s6);
+    margin-bottom: var(--s7);
+    padding-bottom: var(--s7);
+    scroll-margin-top: calc(var(--topbar) + var(--s4));
+}
+
+.block > h2 {
+    align-self: start;
+    position: sticky;
+    top: var(--section-top);
+}
+
+/* Anchor targets inside a block need the same offset as the block itself,
+   otherwise a jump to a heading lands under the sticky topbar. */
+.block > h2[id] {
+    scroll-margin-top: calc(var(--topbar) + var(--s4));
+}
+
+.block > h2::after {
+    background: var(--accent);
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: 10px;
+    transform: scaleX(0.25);
+    transform-origin: 0 50%;
+    transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+    width: 32px;
+}
+
+.block.is-current > h2::after {
+    transform: scaleX(1);
+}
+
+.block > p,
+.block > .command,
+.block > .table-wrap,
+.block > .payload,
+.block > .tpl-list,
+.block > .plain-list,
+.block > .row-actions,
+.block > .meta {
+    grid-column: 2;
+}
+
+.block > .discord-profile-preview {
+    grid-column: 2;
+}
+
+/* The shared template grid needs the full width. In the two-column block
+   layout it would be squeezed into a narrow column instead of a 3x3 grid. */
+.block:has(.tpl-list-tiles) {
+    display: block;
+}
+
+.block:has(.tpl-list-tiles) > h2 {
+    position: static;
+}
+
+.block:has(.tpl-list-tiles) > h2::after {
+    transform: scaleX(1);
+}
+
+.block:has(.tpl-list-tiles) > p {
+    max-width: var(--measure);
+}
+
+.block > h2 + p {
+    margin-top: 0;
+}
+
+.block:last-of-type {
+    border-bottom: 0;
+}
+
+code {
+    background: var(--surface);
+    border-radius: 3px;
+    color: var(--text);
+    font: 400 0.86em/1.5 var(--mono);
+    padding: 1px 5px;
+}
+
+.meta {
+    color: var(--faint);
+    font-size: 12.5px;
+    margin-bottom: 0;
+}
+
+.meta a {
+    color: var(--muted);
+    text-decoration: underline;
+}
+
+.meta a:hover {
+    color: var(--text);
+}
+
+.meta #template-count {
+    color: var(--faint);
+    margin-left: var(--s3);
+}
+
+/* Command */
+
+.command {
+    align-items: stretch;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    display: flex;
+    gap: var(--s2);
+    margin: var(--s4) 0 var(--s3);
+    overflow: hidden;
+}
+
+.command code {
+    background: transparent;
+    color: var(--text);
+    flex: 1;
+    font-size: 12.5px;
+    overflow-x: auto;
+    padding: 13px 14px;
+    white-space: pre;
+}
+
+.copy {
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    color: var(--muted);
+    cursor: pointer;
+    font: 400 11.5px/1 var(--mono);
+    padding: 0 var(--s4);
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    white-space: nowrap;
+}
+
+.copy:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Table */
+
+.table-wrap {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin: var(--s4) 0 var(--s3);
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 420px;
+    width: 100%;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--surface);
+    color: var(--faint);
+    font: 400 11.5px/1.4 var(--mono);
+    white-space: nowrap;
+}
+
+tbody th {
+    font-weight: 400;
+    white-space: nowrap;
+    width: 1%;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr {
+    transition: background-color 150ms var(--ease);
+}
+
+tbody tr:hover {
+    background: var(--surface);
+}
+
+tbody th code {
+    background: transparent;
+    font-size: 12.5px;
+    padding: 0;
+}
+
+td {
+    color: var(--muted);
+}
+
+/* Payload */
+
+.payload {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin: var(--s4) 0 var(--s3);
+}
+
+.payload > div {
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: 110px minmax(0, 1fr);
+    padding: 10px 14px;
+}
+
+.payload > div:last-child {
+    border-bottom: 0;
+}
+
+.payload dt {
+    color: var(--faint);
+    font: 400 11.5px/1.9 var(--mono);
+}
+
+.payload dd {
+    color: var(--text);
+    font: 400 12.5px/1.7 var(--mono);
+    margin: 0;
+    overflow-wrap: anywhere;
+    transition: opacity 160ms var(--ease);
+}
+
+.payload dd.is-swapping,
+.payload .is-swapping > dd {
+    opacity: 0.3;
+}
+
+.discord-card-copy.is-swapping,
+.discord-card-copy > span.is-swapping,
+.discord-card-copy > strong.is-swapping {
+    opacity: 0.3;
+    transition: opacity 160ms var(--ease);
+}
+
+.discord-preview-details.is-swapping,
+.discord-preview-state.is-swapping {
+    opacity: 0.3;
+    transition: opacity 160ms var(--ease);
+}
+
+/* Context gauges render block characters. The Discord client picks its own
+   font, but this preview needs a stack with real block glyphs so the gauge
+   reads as a bar instead of empty boxes. */
+.discord-preview-state,
+.discord-preview-details {
+    font-variant-ligatures: none;
+}
+
+.discord-preview-state.is-gauge,
+.discord-preview-details.is-gauge {
+    font-family: var(--mono);
+}
+
+.discord-app-art {
+    position: relative;
+}
+
+.discord-profile-preview[data-live-state="Working"] .discord-app-art::after,
+.discord-profile-preview[data-live-state="Thinking"] .discord-app-art::after,
+.discord-profile-preview[data-live-state="Typing"] .discord-app-art::after {
+    animation: preview-art-pulse 1800ms ease-in-out infinite;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-120%);
+}
+
+@keyframes preview-art-pulse {
+    0%, 30% { transform: translateX(-120%); }
+    70%, 100% { transform: translateX(120%); }
+}
+
+/* Discord profile activity mockup. The frame stays constant across presets.
+   Only details and state are supplied by each template. */
+
+.featured-preview {
+    grid-column: 2;
+    margin: var(--s4) 0 var(--s3);
+}
+
+.discord-profile-preview {
+    background: #313338;
+    border-radius: 8px;
+    box-sizing: border-box;
+    color: #f2f3f5;
+    font-family: var(--sans);
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px 16px 19px 20px;
+    width: 467px;
+}
+
+.discord-profile-tabs {
+    align-items: center;
+    border-bottom: 1px solid #454750;
+    color: #b5bac1;
+    display: flex;
+    gap: 28px;
+    margin-bottom: 14px;
+    padding-bottom: 0;
+    pointer-events: none;
+}
+
+/* Every tab is laid out on the same box. The active tab is bold, and a bold
+   glyph is taller, so without a fixed line box the active label sat lower
+   than its neighbours and the row looked crooked. */
+.discord-profile-tabs span {
+    align-items: flex-start;
+    border-bottom: 2px solid transparent;
+    box-sizing: border-box;
+    display: flex;
+    height: 32px;
+    line-height: 20px;
+    font-size: 12px;
+    padding: 0 0 10px;
+}
+
+.discord-profile-tabs .active {
+    border-bottom: 2px solid #f2f3f5;
+    color: #f2f3f5;
+    font-weight: 600;
+}
+
+.discord-current-label {
+    color: #b5bac1;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.discord-activity-card {
+    background: #3e4047;
+    border-radius: 11px;
+    overflow: hidden;
+    padding: 12px;
+}
+
+.discord-card-top {
+    align-items: center;
+    color: #f2f3f5;
+    display: flex;
+    font-size: 11px;
+    justify-content: space-between;
+    padding-bottom: 6px;
+}
+
+.discord-menu {
+    color: #b5bac1;
+    font: 700 14px/1 var(--mono);
+    letter-spacing: 2px;
+}
+
+.discord-card-content {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+}
+
+.discord-app-art {
+    background: #090a0b;
+    box-sizing: border-box;
+    border-radius: 8px;
+    display: grid;
+    flex: 0 0 100px;
+    height: 100px;
+    overflow: hidden;
+    place-items: center;
+}
+
+.discord-app-art img {
+    display: block;
+    height: 60px;
+    margin: auto;
+    object-fit: contain;
+    object-position: center;
+    width: 60px;
+}
+
+.discord-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.discord-card-copy strong,
+.discord-card-copy > span:not(.discord-card-time) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.discord-card-copy strong {
+    color: #f2f3f5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.discord-card-copy > span {
+    color: #dbdee1;
+    font-size: 11px;
+}
+
+.discord-card-time {
+    align-items: center;
+    color: #57f287 !important;
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+    margin-top: 3px;
+    overflow: visible;
+    white-space: nowrap;
+}
+
+.gamepad {
+    display: block;
+    flex: 0 0 auto;
+    height: 13px;
+    object-fit: contain;
+    width: 16px;
+}
+
+.discord-profile-preview.compact .discord-profile-tabs {
+    margin-bottom: 9px;
+}
+
+.discord-profile-preview.compact {
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.discord-profile-preview.compact .discord-profile-tabs span,
+.discord-profile-preview.compact .discord-current-label {
+    font-size: 9px;
+}
+
+.discord-profile-preview.compact .discord-profile-tabs span {
+    height: 22px;
+    line-height: 14px;
+    padding-bottom: 6px;
+}
+
+.discord-profile-preview.compact .discord-activity-card {
+    border-radius: 8px;
+    padding: 9px;
+}
+
+.discord-profile-preview.compact .discord-card-top {
+    font-size: 9px;
+    padding-bottom: 7px;
+}
+
+.discord-profile-preview.compact .discord-card-content {
+    gap: 8px;
+}
+
+.discord-profile-preview.compact .discord-app-art {
+    flex-basis: 80px;
+    height: 80px;
+}
+
+.discord-profile-preview.compact .discord-app-art img {
+    height: 50px;
+    width: 50px;
+}
+
+.discord-profile-preview.compact .discord-card-copy strong {
+    font-size: 11px;
+}
+
+.discord-profile-preview.compact .discord-card-copy > span {
+    font-size: 9px;
+}
+
+.discord-profile-preview.compact .discord-card-time {
+    font-size: 9px;
+}
+
+.discord-profile-preview.compact .discord-menu {
+    font-size: 11px;
+}
+
+.discord-profile-preview.compact .gamepad {
+    height: 13px;
+    width: 16px;
+}
+
+.caret {
+    animation: caret-blink 1.15s steps(2, start) infinite;
+    background: var(--accent);
+    display: inline-block;
+    height: 1.05em;
+    margin-left: 5px;
+    vertical-align: -0.16em;
+    width: 6px;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Entrance
+   Gated on html.js so the page stays readable without JavaScript, and on
+   no-preference so reduced-motion users get the content immediately. */
+
+@media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+    }
+
+    .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Lists */
+
+.plain-list {
+    color: var(--muted);
+    margin: 0;
+    max-width: var(--measure);
+    padding-left: 18px;
+}
+
+.plain-list li {
+    margin-bottom: var(--s2);
+}
+
+.plain-list li::marker {
+    color: var(--faint);
+}
+
+/* Template list */
+
+.tpl-list {
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    margin: var(--s4) 0 var(--s3);
+    padding: 0;
+}
+
+/* Overview tiles keep a compact Discord preview beside the title and author. */
+.tpl-list-tiles {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: var(--s4);
+}
+
+.tpl-tile {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    min-width: 0;
+    transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.tpl-tile:hover {
+    border-color: var(--rule-strong);
+}
+
+.tpl-tile-link {
+    color: inherit;
+    display: block;
+    overflow: hidden;
+    padding: 0 0 var(--s3);
+}
+
+.tpl-tile-link:hover {
+    text-decoration: none;
+}
+
+/* The tile preview keeps the real Discord proportions. It is laid out at
+   467px and scaled down by a wrapper, so the card never distorts it. */
+.tpl-tile-preview {
+    border-bottom: 1px solid var(--rule);
+    height: 100px;
+    margin-bottom: var(--s3);
+    overflow: hidden;
+    position: relative;
+}
+
+.tpl-tile-preview .discord-profile-preview {
+    max-width: none;
+    position: absolute;
+    top: -8px;
+    transform: scale(0.45);
+    transform-origin: top left;
+    /* The preview is 467px wide and scaled to about 210px, which fits the
+       tile without clipping. The negative half of that keeps it centered. */
+    left: 50%;
+    margin-left: -105px;
+    width: 467px;
+}
+
+.tpl-tile-title,
+.tpl-tile-by {
+    margin-left: var(--s4);
+    margin-right: var(--s4);
+}
+
+.tpl-tile-title {
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 0 var(--s4);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tpl-tile-by {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--faint);
+    font-size: 11.5px;
+    gap: var(--s1);
+    margin: 2px var(--s4) 0;
+}
+
+.tpl-tile-by .origin-badge {
+    font-size: 9px;
+    margin-left: 0;
+    padding: 2px 6px;
+}
+
+@media (max-width: 760px) {
+    .tpl-list-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .tpl-tile-preview {
+        height: 80px;
+    }
+
+    .tpl-tile-preview .discord-profile-preview {
+        top: -5px;
+        transform: scale(0.34);
+        margin-left: -79px;
+    }
+}
+
+@media (max-width: 360px) {
+    .tpl-list-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tpl-tile-preview {
+        height: 100px;
+    }
+
+    .tpl-tile-preview .discord-profile-preview {
+        top: -8px;
+        transform: scale(0.45);
+        margin-left: -105px;
+    }
+}
+
+/* External links open in a new tab, so the menu says so. */
+.external-link::after {
+    content: "↗";
+    display: inline-block;
+    font-size: 0.85em;
+    margin-left: 0.35em;
+    opacity: 0.65;
+    transform: translateY(-1px);
+}
+
+.tpl-item {
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+    gap: var(--s4);
+    padding: var(--s4) 0;
+}
+
+.block .tpl-item {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.block .tpl-item .template-discord-preview,
+.block .tpl-item .tpl-body,
+.block .tpl-item .tpl-actions {
+    grid-column: 1;
+}
+
+.template-discord-preview {
+    align-self: start;
+    grid-column: 1;
+}
+
+.tpl-body {
+    align-self: center;
+    grid-column: 2;
+    min-width: 0;
+}
+
+.tpl-title {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 2px;
+}
+
+.tpl-title a {
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.tpl-version {
+    color: var(--faint);
+    font: 400 11px/1 var(--mono);
+}
+
+.tpl-by {
+    color: var(--faint);
+    font-size: 12px;
+    margin: 0 0 var(--s2);
+}
+
+.tpl-by a {
+    color: var(--muted);
+}
+
+/* Origin badge. Two visually distinct treatments so a reader can tell at a
+   glance whether the wording was reviewed by a person or produced by a
+   model. Colors are decorative here; the label carries the meaning. */
+.origin-badge {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: help;
+    display: inline-flex;
+    font: 500 10px/1 var(--mono);
+    letter-spacing: 0.02em;
+    margin-left: var(--s2);
+    padding: 3px 7px;
+    position: relative;
+    vertical-align: 1px;
+    white-space: nowrap;
+}
+
+.origin-human {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--accent);
+}
+
+.origin-hybrid {
+    background: color-mix(in srgb, #7b55b5 12%, transparent);
+    border-color: color-mix(in srgb, #7b55b5 44%, transparent);
+    color: #7045ad;
+}
+
+.origin-ai {
+    background: color-mix(in srgb, #b4791f 12%, transparent);
+    border-color: color-mix(in srgb, #b4791f 42%, transparent);
+    color: #b4791f;
+}
+
+@media (prefers-color-scheme: dark) {
+    .origin-hybrid {
+        background: color-mix(in srgb, #b99ae8 15%, transparent);
+        border-color: color-mix(in srgb, #b99ae8 48%, transparent);
+        color: #c5a9ee;
+    }
+
+    .origin-ai {
+        background: color-mix(in srgb, #e0a94a 14%, transparent);
+        border-color: color-mix(in srgb, #e0a94a 45%, transparent);
+        color: #e0a94a;
+    }
+}
+
+.tpl-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 var(--s2);
+    max-width: 52ch;
+}
+
+.tpl-marks {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--s1);
+    margin: 0;
+}
+
+.mark {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dotted var(--rule-strong);
+    color: var(--faint);
+    cursor: pointer;
+    font: 400 11px/1.4 var(--mono);
+    padding: 1px 0;
+    transition: border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.mark:hover:not(:disabled) {
+    border-color: currentColor;
+    color: var(--text);
+}
+
+.mark[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.mark:disabled {
+    border-color: var(--rule);
+    color: var(--rule-strong);
+    cursor: not-allowed;
+}
+
+.tpl-replacements {
+    color: var(--faint);
+    font: 400 11px/1.5 var(--mono);
+    margin: 0;
+}
+
+.tpl-replacements::before {
+    content: ">> ";
+}
+
+.tpl-actions {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    grid-column: 2;
+}
+
+.tpl-list-grid {
+    align-content: start;
+    border-top: 0;
+    display: grid;
+    gap: var(--s4);
+    grid-auto-rows: max-content;
+    grid-template-columns: repeat(auto-fit, minmax(0, 467px));
+    justify-content: center;
+    margin: var(--s5) 0 var(--s4);
+    scroll-margin-top: calc(var(--topbar) + var(--s4));
+}
+
+.tpl-list-grid .tpl-item {
+    background: var(--bg);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    margin: 0;
+    max-width: 100%;
+    overflow: visible;
+    padding: 0 0 var(--s4);
+    transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    width: 100%;
+}
+
+@media (min-width: 980px) {
+    .tpl-list-grid .tpl-item {
+        min-width: 0;
+    }
+}
+
+.tpl-list-grid .tpl-item:hover {
+    border-color: var(--rule-strong);
+}
+
+.tpl-list-grid .tpl-item.is-saved {
+    border-color: var(--accent);
+}
+
+.tpl-list-grid .tpl-item.is-compared {
+    border-color: var(--accent);
+}
+
+.tpl-list-grid .tpl-item.is-selected {
+    /* The open template gets its own treatment so it reads apart from a
+       pinned or compared card. */
+    border-color: var(--text);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 12%);
+}
+
+.tpl-list-grid .tpl-item.is-selected .tpl-title > span:first-child,
+.tpl-title > span:first-child {
+    color: var(--text);
+}
+
+.tpl-list-grid .tpl-item.is-selected {
+    background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg));
+}
+
+.tpl-list-grid .tpl-item.is-saved:not(.is-selected),
+.tpl-list-grid .tpl-item.is-compared:not(.is-selected) {
+    box-shadow: none;
+}
+
+.tpl-list-grid .tpl-item.is-selected .tpl-title > span:first-child {
+    font-weight: 700;
+}
+
+/* The detail toggle inverts when the panel is open, so the button state and
+   the open panel always agree. */
+.compact-button.is-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.compact-button.is-active:hover {
+    opacity: 0.85;
+}
+
+.tpl-title > span:first-child {
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.tpl-list-grid .template-discord-preview {
+    border-radius: 0;
+    max-width: none;
+    width: 467px;
+}
+
+/* The preview is laid out at 467px and scaled once by its wrapper. */
+.tpl-list-grid .preview-shell > .discord-profile-preview,
+.template-detail-preview .preview-shell > .discord-profile-preview,
+.compare-card .preview-shell > .discord-profile-preview {
+    max-width: none;
+    width: 467px;
+}
+
+.tpl-list-grid .tpl-body,
+.tpl-list-grid .tpl-marks,
+.tpl-list-grid .tpl-actions,
+.tpl-list-grid .tpl-inspect {
+    grid-column: auto;
+    margin-left: var(--s3);
+    margin-right: var(--s3);
+}
+
+.tpl-list-grid .tpl-card-controls {
+    grid-column: auto;
+}
+
+.tpl-card-controls {
+    align-items: center;
+    display: flex;
+    gap: var(--s1);
+    justify-content: space-between;
+    margin: auto var(--s3) 0;
+    width: calc(100% - var(--s3) * 2);
+}
+
+.tpl-card-controls .tpl-marks {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.compact-button {
+    color: var(--muted);
+    flex: 0 1 auto;
+    font-size: 12px;
+    min-height: 30px;
+    min-width: 0;
+    padding: 0 6px;
+    white-space: nowrap;
+}
+
+.tpl-list-grid .tpl-body {
+    align-self: stretch;
+    margin-top: var(--s1);
+}
+
+.tpl-list-grid .template-discord-preview {
+    align-self: stretch;
+    margin-bottom: 0;
+}
+
+.tpl-list-grid .tpl-marks {
+    align-items: center;
+    margin-top: 0;
+}
+
+.tpl-list-grid .tpl-inspect {
+    margin: 0 var(--s3);
+}
+
+.icon-action {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dotted var(--rule-strong);
+    color: var(--faint);
+    cursor: pointer;
+    display: inline-flex;
+    height: 24px;
+    justify-content: center;
+    padding: 2px;
+    position: relative;
+    transition: border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    width: 22px;
+}
+
+.icon-action svg {
+    fill: none;
+    height: 16px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    width: 16px;
+}
+
+.icon-action:hover:not(:disabled),
+.icon-action[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.tpl-marks {
+    position: relative;
+    z-index: 4;
+}
+
+.icon-action:disabled {
+    color: var(--rule-strong);
+    cursor: not-allowed;
+}
+
+/* Tooltip layer.
+   One fixed element on the body, so a scroll container or an overflow rule
+   can never clip the label. */
+.tooltip-layer {
+    background: var(--text);
+    border-radius: 3px;
+    color: var(--bg);
+    font: 400 10px/1.35 var(--mono);
+    left: 0;
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 5px 7px;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    white-space: normal;
+    width: max-content;
+    z-index: 60;
+}
+
+.tpl-list-grid .tpl-actions {
+    margin-top: 0;
+}
+
+.tpl-empty {
+    border-bottom: 1px solid var(--rule);
+    color: var(--faint);
+    font-size: 13px;
+    padding: var(--s4) 0;
+}
+
+/* Pagination */
+
+.pagination {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    justify-content: center;
+    margin: var(--s5) 0 var(--s3);
+}
+
+.page-button {
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    font: 400 12px/1 var(--mono);
+    min-height: 32px;
+    min-width: 32px;
+    padding: 0 10px;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.page-button:hover:not(:disabled) {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+.page-button[aria-current="page"] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.page-button:disabled {
+    color: var(--rule-strong);
+    cursor: not-allowed;
+}
+
+.page-gap {
+    color: var(--faint);
+    font: 400 12px/1 var(--mono);
+    padding: 0 2px;
+}
+
+/* Compare */
+
+.compare-bar {
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    bottom: var(--s4);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+    display: flex;
+    gap: var(--s3);
+    left: 50%;
+    max-width: calc(100vw - var(--s4) * 2);
+    padding: var(--s1) var(--s1) var(--s1) var(--s4);
+    position: fixed;
+    transform: translateX(-50%);
+    z-index: 40;
+}
+
+.compare-summary {
+    color: var(--muted);
+    font: 400 12px/1.4 var(--mono);
+    white-space: nowrap;
+}
+
+.compare-dialog {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    color: var(--text);
+    max-height: min(90vh, 900px);
+    max-width: min(1040px, calc(100vw - var(--s4) * 2));
+    overflow: auto;
+    padding: var(--s5);
+    width: max-content;
+}
+
+.compare-dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+.compare-dialog-head {
+    align-items: center;
+    display: flex;
+    gap: var(--s4);
+    justify-content: space-between;
+    margin-bottom: var(--s4);
+}
+
+.compare-dialog-head h2 {
+    margin: 0;
+}
+
+.compare-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: repeat(2, minmax(0, 467px));
+    justify-content: center;
+}
+
+.compare-card {
+    min-width: 0;
+}
+
+.compare-card h3 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.compare-card .tpl-by {
+    margin-bottom: var(--s3);
+}
+
+.compare-card .template-discord-preview {
+    max-width: 100%;
+    width: 467px;
+}
+
+.compare-card .preview-shell {
+    width: min(100%, 467px);
+}
+
+.compare-meta {
+    color: var(--faint);
+    font: 400 11.5px/1.5 var(--mono);
+    margin: var(--s2) 0 0;
+}
+
+body:has(.compare-dialog[open]) {
+    overflow: hidden;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    margin-bottom: var(--s3);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+}
+
+.field span {
+    color: var(--faint);
+    font: 400 11px/1.4 var(--mono);
+}
+
+.field input,
+.field select {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    color: var(--text);
+    font: 400 13px/1.4 var(--sans);
+    min-height: 34px;
+    padding: 0 10px;
+}
+
+.field input {
+    min-width: 260px;
+}
+
+.status {
+    color: var(--faint);
+    font: 400 11.5px/1.6 var(--mono);
+    margin: 0 0 var(--s2);
+}
+
+/* Footer */
+
+.footer {
+    border-top: 1px solid var(--rule);
+    color: var(--faint);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 12px;
+    gap: var(--s4);
+    justify-content: space-between;
+    margin: 0 auto;
+    max-width: calc(640px + var(--s8) * 2);
+    padding: var(--s5) clamp(var(--s5), 4vw, var(--s7)) var(--s7);
+}
+
+.footer p {
+    color: inherit;
+    margin: 0;
+}
+
+.footer a {
+    color: var(--muted);
+    margin-right: var(--s4);
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .compare-grid {
+        grid-template-columns: minmax(0, 467px);
+    }
+}
+
+@media (max-width: 540px) {
+    .tpl-list-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .template-workspace {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .template-workspace-head {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .template-workspace-head-tools {
+        align-items: start;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .template-workspace-head-tools .filters {
+        width: 100%;
+    }
+
+    .template-workspace-head-tools .field {
+        flex: 1 1 100%;
+    }
+
+    .template-workspace-body,
+    .template-workspace-body.has-detail {
+        display: block;
+    }
+
+    .template-browser {
+        overflow: visible;
+    }
+
+    .template-browser .tpl-list-grid {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .template-detail {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+    }
+
+    .template-detail-preview .template-discord-preview {
+        width: 100%;
+    }
+
+    .template-browser .tpl-list-grid .template-discord-preview {
+        width: 467px;
+    }
+
+    .template-browser .tpl-list-grid .preview-shell {
+        width: 100%;
+    }
+
+    .compare-bar {
+        border-radius: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        left: var(--s4);
+        padding: var(--s2);
+        right: var(--s4);
+        transform: none;
+    }
+
+    .compare-summary {
+        text-align: center;
+        white-space: normal;
+        width: 100%;
+    }
+
+    .compare-dialog {
+        padding: var(--s4);
+    }
+}
+
+@media (max-width: 900px) {
+    .shell {
+        display: block;
+    }
+
+    .rail {
+        border-bottom: 1px solid var(--rule);
+        border-right: 0;
+        gap: var(--s4);
+        height: auto;
+        overflow: visible;
+        padding: var(--s4) var(--s5);
+        position: static;
+    }
+
+    .rail-head {
+        align-items: baseline;
+        flex-direction: row;
+        gap: var(--s3);
+    }
+
+    .rail-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 var(--s4);
+    }
+
+    .nav-label,
+    .rail-foot,
+    .rail-kind {
+        display: none;
+    }
+
+    .rail-nav a {
+        margin-left: 0;
+        padding: 2px 0;
+    }
+
+    .content {
+        padding-top: var(--s6);
+    }
+
+    .block {
+        display: block;
+    }
+
+    .block > h2 {
+        margin-bottom: var(--s3);
+        position: static;
+    }
+
+    .discord-profile-preview {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding-inline: var(--s5);
+    }
+
+    .topbar-links {
+        gap: var(--s3);
+    }
+
+    .topbar-links a:last-child {
+        display: none;
+    }
+
+    h1 {
+        max-width: none;
+    }
+
+    .payload > div {
+        gap: var(--s1);
+        grid-template-columns: 1fr;
+    }
+
+    .tpl-actions {
+        margin-left: 0;
+    }
+
+    .tpl-item {
+        display: block;
+    }
+
+    .tpl-list-grid .tpl-item {
+        display: flex;
+        width: 100%;
+    }
+
+    .template-discord-preview,
+    .tpl-body,
+    .tpl-actions {
+        margin-bottom: var(--s4);
+    }
+
+    .tpl-list-grid .tpl-body,
+    .tpl-list-grid .tpl-actions,
+    .tpl-list-grid .tpl-inspect,
+    .tpl-card-controls {
+        margin-bottom: 0;
+    }
+
+    .discord-profile-preview:not(.compact) .discord-card-content {
+        align-items: flex-start;
+    }
+
+    .field input {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .field {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

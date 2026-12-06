@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OpenCode Rich Presence shows your OpenCode session on Discord. Local plugin, one daemon, shared template catalog.">
+    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="OpenCode Rich Presence">
+    <meta property="og:description" content="Show your OpenCode session on Discord. Local plugin, one daemon, shared template catalog.">
+    <meta property="og:type" content="website">
+    <title>OpenCode Rich Presence</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="shell">
+        <aside class="rail">
+            <div class="rail-head">
+                <a class="wordmark" href="./">
+                    <img class="rail-mark" src="favicon.svg" alt="" width="18" height="18">
+                    <span>opencode-rich-presence</span>
+                </a>
+                <span class="rail-kind">Discord presence plugin</span>
+            </div>
+
+            <nav class="rail-nav" aria-label="Primary">
+                <span class="nav-label">Project</span>
+                <a href="./" aria-current="page">Overview</a>
+                <a href="#install">Install</a>
+                <a href="templates/">Templates</a>
+                <span class="nav-label">Elsewhere</span>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence" target="_blank" rel="noreferrer">GitHub</a>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence/tree/main/docs" target="_blank" rel="noreferrer">Documentation</a>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence/releases" target="_blank" rel="noreferrer">Releases</a>
+            </nav>
+
+            <div class="rail-foot">
+                <p><span id="rail-version">latest release</span><br>MIT licensed</p>
+                <p class="rail-note">Independent project. Not affiliated with OpenCode or Discord.</p>
+            </div>
+        </aside>
+
+        <div class="column">
+            <header class="topbar">
+                <div class="topbar-inner">
+                    <span class="crumbs">Overview</span>
+                    <span class="topbar-links">
+                        <a href="#install">Install</a>
+                        <a href="#templates-title">Templates</a>
+                        <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence" target="_blank" rel="noreferrer">GitHub</a>
+                    </span>
+                </div>
+                <div class="progress" id="scroll-progress" aria-hidden="true"></div>
+            </header>
+
+            <main id="main" class="content">
+                <header class="intro reveal">
+                    <h1>Your OpenCode session, on your Discord profile.</h1>
+                    <p class="lede">
+                        A plugin and a small local daemon. It reports the model,
+                        the current activity, context usage, cost, and elapsed
+                        time while OpenCode works, then clears the activity when
+                        every window is closed.
+                    </p>
+                    <div class="row-actions">
+                        <a class="button primary" href="#install">Install</a>
+                        <a class="button" href="#templates-title">See shared templates</a>
+                    </div>
+                </header>
+
+                <section id="install" class="block reveal" aria-labelledby="install-title" data-section="install">
+                    <h2 id="install-title">Install</h2>
+                    <p>
+                        Linux, macOS, and Windows through Git Bash, MSYS2,
+                        Cygwin, or WSL. The script installs the package and runs
+                        <code>opencode-rpc install</code>. Restart OpenCode
+                        afterwards.
+                    </p>
+                    <div class="command">
+                        <code id="install-command">curl -fsSL https://raw.githubusercontent.com/Khip01/opencode-rich-presence/main/install.sh | bash</code>
+                        <button class="copy" type="button" data-copy="install-command">Copy</button>
+                    </div>
+                    <p class="meta">
+                        Prefer a pinned version or a manual tarball?
+                        <a href="https://github.com/Khip01/opencode-rich-presence/blob/main/docs/INSTALL.md">Read the install guide</a>.
+                    </p>
+                </section>
+
+                <section class="block reveal" aria-labelledby="states-title" data-section="states">
+                    <h2 id="states-title">What it reports</h2>
+                    <p>
+                        States come from native OpenCode events, not from a
+                        guess about the last message. A protected state cannot be
+                        overwritten by polling while it is active.
+                    </p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">State</th>
+                                    <th scope="col">Appears when</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><code>Working</code></th>
+                                    <td>OpenCode runs a tool or other active work.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>Thinking</code></th>
+                                    <td>The model is reasoning before it answers.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>Typing</code></th>
+                                    <td>Response text is streaming into the session.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>Asking</code></th>
+                                    <td>A permission prompt or question form waits for a reply.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>Compaction</code></th>
+                                    <td>OpenCode compacts the context window.</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>Waiting for command</code></th>
+                                    <td>The execution finished and the session is idle.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="block reveal" aria-labelledby="payload-title" data-section="payload">
+                    <h2 id="payload-title">What Discord shows</h2>
+                    <p>
+                        Values come from the session and from the active
+                        template. The example below follows the default template
+                        through a build-mode session and cycles through every
+                        supported OpenCode state.
+                    </p>
+                    <div class="discord-profile-preview featured-preview" id="payload" aria-label="Discord Rich Presence preview">
+                        <div class="discord-profile-tabs" aria-hidden="true">
+                            <span>Board</span>
+                            <span class="active">Activity</span>
+                            <span>Wishlist</span>
+                        </div>
+                        <div class="discord-current-label">Current activity</div>
+                        <div class="discord-activity-card">
+                            <div class="discord-card-top">
+                                <span>Playing</span>
+                                <span class="discord-menu" aria-hidden="true">•••</span>
+                            </div>
+                            <div class="discord-card-content">
+                                <div class="discord-app-art"><img src="assets/discord-opencode-art.svg" alt=""></div>
+                                <div class="discord-card-copy">
+                                    <strong>OpenCode</strong>
+                                    <span class="discord-preview-details" id="payload-details">GPT 6.1 Sol &middot; Working</span>
+                                    <span class="discord-preview-state" id="payload-state">70% context &middot; 770 prompts</span>
+                                    <span class="discord-card-time"><img class="gamepad" src="assets/discord-gamepad.svg" alt=""><span>5:12</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="meta">
+                        Field values are truncated at the Discord limit. The
+                        template engine supports variables and conditionals.
+                        <a href="https://github.com/Khip01/opencode-rich-presence/blob/main/docs/CUSTOMIZATION.md">Customization guide</a>.
+                    </p>
+                </section>
+
+                <section class="block reveal" aria-labelledby="templates-title" data-section="templates">
+                    <h2 id="templates-title">Shared templates</h2>
+                    <p>
+                        We also provide a variety of presence templates that you
+                        can use in your <code>discord-config.json</code> file.
+                    </p>
+                    <ul id="template-list" class="tpl-list tpl-list-tiles" aria-busy="true">
+                        <li class="tpl-empty">Loading templates.</li>
+                    </ul>
+                    <div class="row-actions">
+                        <a class="button primary" href="templates/">Explore all presence templates</a>
+                        <span class="meta" id="template-count"></span>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <p>OpenCode Rich Presence, MIT license.</p>
+                <p>
+                    <a href="https://github.com/Khip01/opencode-rich-presence">Source</a>
+                    <a href="https://github.com/Khip01/opencode-rich-presence/issues">Issues</a>
+                    <a href="https://github.com/Khip01/opencode-rich-presence/blob/main/CHANGELOG.md">Changelog</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/site.js" defer></script>
+    <script src="assets/discord-preview.js" defer></script>
+    <script src="assets/home.js" defer></script>
+</body>
+</html>

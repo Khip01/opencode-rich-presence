@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "compaction-watch",
+    "name": "Compaction Watch",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Keeps the context window in view and calls out compaction explicitly, for very long autonomous runs.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "COMPACTION WATCH // {state}",
+        "state": "{contextCompact}/{contextLimitCompact} tok · {contextPercent}% full",
+        "largeImageText": "{contextCompact} tok in window",
+        "smallImageText": "{contextPercent}% full",
+        "byState": {
+            "Waiting for command": {
+                "details": "COMPACTION WATCH // parked",
+                "state": "{contextCompact}/{contextLimitCompact} tok · idle"
+            },
+            "Working": {
+                "details": "COMPACTION WATCH // running",
+                "state": "{contextPercent}% full · {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "COMPACTION WATCH // reading",
+                "state": "{contextCompact} tok in context"
+            },
+            "Typing": {
+                "details": "COMPACTION WATCH // writing",
+                "state": "{promptsCompact} prompts deep"
+            },
+            "Asking": {
+                "details": "COMPACTION WATCH // paused",
+                "state": "operator review · {contextPercent}% full"
+            },
+            "Compaction": {
+                "details": "{{#if compacting}}COMPACTING // {contextPercent}%{{else}}COMPACTION WATCH // sweeping{{/if}}",
+                "state": "{contextCompact}/{contextLimitCompact} tok · sweeping"
+            }
+        },
+        "idle": {
+            "details": "COMPACTION WATCH // idle",
+            "state": "no window to watch"
+        },
+        "home": {
+            "details": "COMPACTION WATCH // OpenCode",
+            "state": "waiting for session"
+        }
+    }
+}

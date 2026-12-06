@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "ascii-pipeline",
+    "name": "ASCII Pipeline",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A compact pipeline readout with ASCII progress markers for tools, reasoning, output, and context maintenance.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "PIPELINE // {modelName} [{mode}]",
+        "state": "[##....] {state} | {contextPercent}% ctx",
+        "largeImageText": "PIPELINE // {modelName}",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "PIPELINE // {modelName}",
+                "state": "[......] idle | {promptsCompact} prmpts"
+            },
+            "Working": {
+                "details": "PIPELINE // {modelName} [{mode}]",
+                "state": "[##....] tool-run | {contextPercent}% ctx"
+            },
+            "Thinking": {
+                "details": "PIPELINE // {modelName} [plan]",
+                "state": "[..##..] reasoning | {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "PIPELINE // {modelName} [out]",
+                "state": "[....##] response stream | {promptsCompact} prmpts"
+            },
+            "Asking": {
+                "details": "PIPELINE // {modelName} [gate]",
+                "state": "[!!....] operator input | {mode} access"
+            },
+            "Compaction": {
+                "details": "PIPELINE // {modelName} [gc]",
+                "state": "[####..] context sweep | {contextCompact}/{contextLimitCompact}"
+            }
+        },
+        "idle": {
+            "details": "PIPELINE // OpenCode",
+            "state": "[......] waiting for input"
+        },
+        "home": {
+            "details": "PIPELINE // OpenCode",
+            "state": "[------] offline"
+        }
+    }
+}

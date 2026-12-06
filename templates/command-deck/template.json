@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "command-deck",
+    "name": "Command Deck",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Lays the session out like a keyed command deck, with the two actions that make sense at each phase.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "[1] prompt [2] resume // idle",
+        "state": "ready :: {promptsCompact} prompts :: {elapsed}",
+        "largeImageText": "{modelName} command deck",
+        "smallImageText": "{state}",
+        "byState": {
+            "Waiting for command": {
+                "details": "[1] prompt [2] resume // idle",
+                "state": "ready :: {promptsCompact} prompts :: {elapsed}"
+            },
+            "Working": {
+                "details": "[1] stop [2] steer // run",
+                "state": "running :: {contextCompact} tok :: {contextPercent}% ctx"
+            },
+            "Thinking": {
+                "details": "[1] wait [2] steer // plan",
+                "state": "reasoning :: {contextCompact} tok :: {effortCapital}"
+            },
+            "Typing": {
+                "details": "[1] wait [2] queue // out",
+                "state": "writing :: {promptsCompact} prompts :: {costCompact}"
+            },
+            "Asking": {
+                "details": "[1] approve [2] edit // gate",
+                "state": "blocked :: {mode} access :: {contextPercent}%"
+            },
+            "Compaction": {
+                "details": "[1] wait [2] clear // gc",
+                "state": "trimming :: {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "[1] start // OpenCode",
+            "state": "no active session"
+        },
+        "home": {
+            "details": "[1] start // OpenCode",
+            "state": "ready for command"
+        }
+    }
+}

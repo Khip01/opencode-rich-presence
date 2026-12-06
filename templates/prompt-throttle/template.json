@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "prompt-throttle",
+    "name": "Prompt Throttle",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Leads with how many prompts the session has handled, for people who judge a session by throughput.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "{promptsCompact} PROMPTS // {modelName}",
+        "state": "session {elapsed} · {contextPercent}% ctx",
+        "largeImageText": "{promptsCompact} prompts this session",
+        "smallImageText": "{state}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{promptsCompact} prompts // parked",
+                "state": "session {elapsed} · {modelName}"
+            },
+            "Working": {
+                "details": "{promptsCompact} prompts // working",
+                "state": "turn in flight · {contextPercent}% ctx"
+            },
+            "Thinking": {
+                "details": "{promptsCompact} prompts // reasoning",
+                "state": "drafting · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "{promptsCompact} prompts // writing",
+                "state": "emitting · {costCompact} spent"
+            },
+            "Asking": {
+                "details": "{promptsCompact} prompts // blocked",
+                "state": "operator needed · {mode} access"
+            },
+            "Compaction": {
+                "details": "{promptsCompact} prompts // gc",
+                "state": "context {contextPercent}% · {contextCompact}"
+            }
+        },
+        "idle": {
+            "details": "0 prompts // OpenCode",
+            "state": "no active session"
+        },
+        "home": {
+            "details": "0 prompts // OpenCode",
+            "state": "ready for input"
+        }
+    }
+}

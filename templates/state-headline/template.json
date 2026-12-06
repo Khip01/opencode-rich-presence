@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "state-headline",
+    "name": "State Headline",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Puts the current state first and treats everything else as supporting detail, so a glance answers what OpenCode is doing.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "{state} · {modelName}",
+        "state": "{mode} · {contextPercent}% context",
+        "largeImageText": "{state} · {modelName}",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "Waiting for command · {modelName}",
+                "state": "{contextCompact}/{contextLimitCompact} tok · {promptsCompact} prmpts"
+            },
+            "Working": {
+                "details": "Working · {modelName}",
+                "state": "{mode} mode · {contextPercent}% context"
+            },
+            "Thinking": {
+                "details": "Thinking · {modelName}",
+                "state": "reasoning · {contextPercent}% context"
+            },
+            "Typing": {
+                "details": "Typing · {modelName}",
+                "state": "streaming a response · {promptsCompact} prmpts"
+            },
+            "Asking": {
+                "details": "Asking · {modelName}",
+                "state": "needs your reply · {mode} access"
+            },
+            "Compaction": {
+                "details": "Compacting context · {modelName}",
+                "state": "{contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "Waiting for command · OpenCode",
+            "state": "No active session"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Ready"
+        }
+    }
+}

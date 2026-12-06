@@ -8,7 +8,7 @@
     "opencode-rpc": "./bin/opencode-rpc.js"
   },
   "scripts": {
-    "test": "node tests/phase1-harness.mjs && node tests/phase2-harness.mjs && node tests/phase2-v2-harness.mjs && node tests/daemon-lifecycle.mjs && node tests/discord-ipc.mjs && node tests/clear-presence-retry.mjs && node tests/template-selection.mjs && node tests/model-name-style.mjs && node tests/model-effort.mjs && node tests/replacements.mjs && node tests/presence-toggle.mjs && node tests/v2-entry.mjs && node tests/tui-heartbeat.mjs && node tests/win-path.mjs && node tests/presence-gc.mjs && node tests/cli-lifecycle.mjs",
+    "test": "node tests/phase1-harness.mjs && node tests/phase2-harness.mjs && node tests/phase2-v2-harness.mjs && node tests/daemon-lifecycle.mjs && node tests/discord-ipc.mjs && node tests/clear-presence-retry.mjs && node tests/template-selection.mjs && node tests/model-name-style.mjs && node tests/model-effort.mjs && node tests/replacements.mjs && node tests/presence-toggle.mjs && node tests/v2-entry.mjs && node tests/tui-heartbeat.mjs && node tests/win-path.mjs && node tests/presence-gc.mjs && node tests/template-catalog.mjs && node tests/cli-lifecycle.mjs",
     "test:phase1": "node tests/phase1-harness.mjs",
     "test:phase2": "node tests/phase2-harness.mjs",
     "test:phase2-v2": "node tests/phase2-v2-harness.mjs",
@@ -25,11 +25,15 @@
     "test:win-path": "node tests/win-path.mjs",
     "test:presence-gc": "node tests/presence-gc.mjs",
     "test:cli-lifecycle": "node tests/cli-lifecycle.mjs",
+    "test:template-catalog": "node tests/template-catalog.mjs",
     "test:pre-release": "node tests/pre-release.mjs",
     "test:post-release": "node tests/post-release.mjs",
     "syntax": "node scripts/syntax-check.js",
     "smoke": "node scripts/smoke-test.js",
-    "prepack": "node scripts/check-pkg.js"
+    "prepack": "node scripts/check-pkg.js",
+    "validate:templates": "node scripts/validate-templates.js",
+    "site:build": "npm run validate:templates && node scripts/build-site.js",
+    "site:preview": "npm run site:build && node scripts/preview-site.js"
   },
   "engines": {
     "node": ">=18",

@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "token-audit",
+    "name": "Token Audit",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Prints exact token counts instead of rounded ones, for sessions where the budget needs to be auditable.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "TOKEN AUDIT // {modelName}",
+        "state": "used {contextFull} of {contextLimit} · {contextPercent}%",
+        "largeImageText": "{contextPercent}% window used",
+        "smallImageText": "{contextCompact} tok",
+        "byState": {
+            "Waiting for command": {
+                "details": "TOKEN AUDIT // parked",
+                "state": "last {contextFull} of {contextLimit} tok"
+            },
+            "Working": {
+                "details": "TOKEN AUDIT // live",
+                "state": "used {contextFull} of {contextLimit} · {contextPercent}%"
+            },
+            "Thinking": {
+                "details": "TOKEN AUDIT // scan",
+                "state": "window {contextFull} tok · {contextPercent}% full"
+            },
+            "Typing": {
+                "details": "TOKEN AUDIT // write",
+                "state": "emitting from {contextCompact} tok"
+            },
+            "Asking": {
+                "details": "TOKEN AUDIT // hold",
+                "state": "{contextPercent}% full · {mode} access"
+            },
+            "Compaction": {
+                "details": "TOKEN AUDIT // trim",
+                "state": "{contextFull} -> {contextLimit} target"
+            }
+        },
+        "idle": {
+            "details": "TOKEN AUDIT // idle",
+            "state": "no tokens loaded"
+        },
+        "home": {
+            "details": "TOKEN AUDIT // OpenCode",
+            "state": "waiting for session"
+        }
+    }
+}

@@ -1,0 +1,73 @@
+name: Template request
+description: Suggest a Rich Presence template for the shared catalog
+title: "[TEMPLATE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a template. This form is for ideas and requests.
+        A request does not automatically add a file to the repository.
+
+  - type: input
+    id: template-name
+    attributes:
+      label: Suggested template name
+      description: Give the idea a short name.
+      placeholder: Compact Stats
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What information should it show?
+      description: Describe the tone and which values matter most. Discord renders plain text only, so colors and fonts do not apply.
+      placeholder: A dense one-line readout with context usage and cost as the main information.
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Proposed author credit
+      description: Your display name and GitHub username, if you want to contribute the implementation.
+      placeholder: Display name, @github-name
+    validations:
+      required: false
+
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Template origin
+      description: Which badge should the catalog show next to the author?
+      options:
+        - AI-forged, generated end to end by AI
+        - Human-tuned, started with AI and substantially customized by a person
+        - Hand-crafted, designed and reviewed by a person
+    validations:
+      required: false
+
+  - type: textarea
+    id: states
+    attributes:
+      label: States and information
+      description: Which states, variables, or values should be visible?
+      placeholder: Working, Thinking, Asking, context percentage, cost, and prompt count.
+    validations:
+      required: false
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or screenshot
+      description: Add an example, rough JSON, or image link if available.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand that the request will be reviewed before it becomes a catalog template.
+          required: true

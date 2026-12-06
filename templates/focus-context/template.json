@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "focus-context",
+    "name": "Focus Context",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A context-first template for keeping token usage visible during long sessions.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "{modelName} · {mode} · {costCompact}",
+        "state": "{contextCompact}/{contextLimitCompact} tok · {promptsCompact} prompts",
+        "largeImageText": "Context {contextPercent}% · {modelName}",
+        "smallImageText": "{provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{modelName} · Waiting",
+                "state": "{contextCompact}/{contextLimitCompact} tok · {promptsCompact} prompts"
+            },
+            "Working": {
+                "details": "{modelName} · Working",
+                "state": "Context {contextPercent}% · {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "{modelName} · Thinking",
+                "state": "Context {contextPercent}% · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "{modelName} · Typing",
+                "state": "Context {contextPercent}% · {contextCompact} tok"
+            },
+            "Asking": {
+                "details": "{modelName} · Asking",
+                "state": "Reply needed · {contextCompact} tok"
+            },
+            "Compaction": {
+                "details": "{modelName} · Compaction",
+                "state": "Context cleanup · {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "OpenCode · No active session",
+            "state": "Context ready"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Focus Context template"
+        }
+    }
+}

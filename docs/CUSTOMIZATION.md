@@ -58,6 +58,8 @@
 | `{contextLimit}` | `262,144` | Model context limit |
 | `{contextLimitCompact}` | `262.1K` | Context limit (compact) |
 | `{contextPercent}` | `23.7` | Context percentage (1 decimal) |
+| `{contextBar}` | `███░░░░░░░` | Live 10-cell context gauge |
+| `{contextBarWide}` | `██████░░░░░░░░░░░░` | Live 20-cell context gauge |
 | `{cost}` | `$0.0042` | Session cost (raw) |
 | `{costCompact}` | `$1.5K` | Cost (compact) |
 | `{prompts}` | `12` | User prompt count (from SQLite database, not context window) |

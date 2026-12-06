@@ -74,6 +74,8 @@ export const VALID_TEMPLATE_VARS = new Set([
     "contextLimit",
     "contextLimitCompact",
     "contextPercent",
+    "contextBar",
+    "contextBarWide",
     "cost",
     "costCompact",
     "prompts",

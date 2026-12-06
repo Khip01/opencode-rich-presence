@@ -22,6 +22,22 @@ export function formatEffortCapital(value) {
     return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 }
 
+// Draw a context gauge as a block bar.
+//
+// Discord renders plain text, so a progress bar has to be drawn with block
+// characters. The filled portion follows the live context percentage, which
+// means the bar advances as the session fills its window.
+//
+// `cells` controls the resolution. A wide bar (20 cells) moves in smaller
+// steps, so it is the better choice when the bar itself is the subject.
+export function renderContextBar(percent, cells = 10) {
+    const total = Math.max(1, Math.floor(cells));
+    const value = Number(percent);
+    const ratio = Number.isFinite(value) ? Math.min(1, Math.max(0, value / 100)) : 0;
+    const filled = Math.round(ratio * total);
+    return "\u2588".repeat(filled) + "\u2591".repeat(total - filled);
+}
+
 export function getTemplateVars(session, replacements) {
     const s = session || {};
     const rawModel = s.model || "?";
@@ -54,6 +70,10 @@ export function getTemplateVars(session, replacements) {
         // is missing from the loaded catalog must not look like it has a
         // zero-token window.
         contextLimitCompact: s.modelLimit ? compactNumber(s.modelLimit) : "?",
+        // Context gauges. These are derived from the percentage above, so a
+        // template can show a moving bar without knowing the window size.
+        contextBar: renderContextBar(s.modelLimit ? (s.contextTokens / s.modelLimit) * 100 : 0),
+        contextBarWide: renderContextBar(s.modelLimit ? (s.contextTokens / s.modelLimit) * 100 : 0, 20),
         cost: typeof s.cost === "number" ? (s.cost === 0 ? "free" : `${s.currency || "$"}${s.cost.toFixed(4)}`) : `${s.currency || "$"}0`,
         costCompact: formatCompactCurrency(s.cost || 0, s.currency || "$"),
         prompts: s.promptCount ?? 0,

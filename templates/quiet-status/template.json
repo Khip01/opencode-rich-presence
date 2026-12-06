@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "quiet-status",
+    "name": "Quiet Status",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "One plain word for the phase and one number for context, for people who want the least possible noise.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "Working",
+        "state": "{contextPercent}% context",
+        "largeImageText": "{modelName}",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "Idle",
+                "state": "{promptsCompact} prompts"
+            },
+            "Working": {
+                "details": "Working",
+                "state": "{contextPercent}% context"
+            },
+            "Thinking": {
+                "details": "Thinking",
+                "state": "{contextCompact} tok"
+            },
+            "Typing": {
+                "details": "Writing",
+                "state": "{costCompact} spent"
+            },
+            "Asking": {
+                "details": "Waiting on you",
+                "state": "{mode} mode"
+            },
+            "Compaction": {
+                "details": "Compacting",
+                "state": "{contextPercent}% context"
+            }
+        },
+        "idle": {
+            "details": "Quiet",
+            "state": "no session"
+        },
+        "home": {
+            "details": "Quiet",
+            "state": "ready"
+        }
+    }
+}

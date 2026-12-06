@@ -1,0 +1,76 @@
+{
+    "schemaVersion": 1,
+    "id": "provider-label",
+    "name": "Provider Label",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Uses replacement rules to turn raw provider ids into readable labels, without touching the rest of your config.",
+    "compatibleWith": ">=3.6.7",
+    "replacements": [
+        {
+            "vars": ["provider"],
+            "from": "local",
+            "to": "On-device"
+        },
+        {
+            "vars": ["provider"],
+            "from": "openai",
+            "to": "OpenAI"
+        },
+        {
+            "vars": ["provider"],
+            "from": "anthropic",
+            "to": "Anthropic"
+        },
+        {
+            "vars": ["provider"],
+            "from": "google",
+            "to": "Google"
+        }
+    ],
+    "presence": {
+        "details": "{provider} · {modelName}",
+        "state": "{mode} · {contextPercent}% ctx · {costCompact} · {provider}",
+        "largeImageText": "{provider} · {modelName}",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{provider} · idle",
+                "state": "{promptsCompact} prompts · {elapsed}"
+            },
+            "Working": {
+                "details": "{provider} · {modelName}",
+                "state": "{mode} · {contextPercent}% ctx · {costCompact}"
+            },
+            "Thinking": {
+                "details": "{provider} · {modelName}",
+                "state": "reasoning · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "{provider} · {modelName}",
+                "state": "writing · {promptsCompact} prompts"
+            },
+            "Asking": {
+                "details": "{provider} · {modelName}",
+                "state": "needs {mode} approval · {contextPercent}%"
+            },
+            "Compaction": {
+                "details": "{provider} · {modelName}",
+                "state": "trimming · {contextCompact}/{contextLimitCompact}"
+            }
+        },
+        "idle": {
+            "details": "No provider · OpenCode",
+            "state": "no active session"
+        },
+        "home": {
+            "details": "No provider · OpenCode",
+            "state": "ready to connect"
+        }
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "schemaVersion": 1,
+    "id": "effort-scale",
+    "name": "Effort Scale",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Spells out the reasoning effort in full words, using a replacement to turn Max into Maximum.",
+    "compatibleWith": ">=3.6.7",
+    "replacements": [
+        {
+            "vars": ["effortCapital"],
+            "from": "Max",
+            "to": "Maximum"
+        }
+    ],
+    "presence": {
+        "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}}",
+        "state": "{mode} · {contextPercent}% ctx · {effortCapital}",
+        "largeImageText": "{modelName}{{#if effort}} · {effortCapital}{{/if}}",
+        "smallImageText": "{provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{modelName} · ready",
+                "state": "last run {elapsed} · {promptsCompact} prompts"
+            },
+            "Working": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}}",
+                "state": "{mode} · {contextPercent}% ctx · {costCompact} · {effortCapital}"
+            },
+            "Thinking": {
+                "details": "{modelName} · reasoning",
+                "state": "{contextPercent}% ctx · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "{modelName} · writing",
+                "state": "{promptsCompact} prompts · {elapsed}"
+            },
+            "Asking": {
+                "details": "{modelName} · input needed",
+                "state": "{mode} access · {contextPercent}% ctx"
+            },
+            "Compaction": {
+                "details": "{modelName} · rotating context",
+                "state": "{contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "OpenCode · idle",
+            "state": "No active session"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Ready"
+        }
+    }
+}

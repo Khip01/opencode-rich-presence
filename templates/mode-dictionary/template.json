@@ -1,0 +1,66 @@
+{
+    "schemaVersion": 1,
+    "id": "mode-dictionary",
+    "name": "Mode Dictionary",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Turns raw mode values into readable words, so the presence says Building instead of build.",
+    "compatibleWith": ">=3.6.7",
+    "replacements": [
+        {
+            "vars": ["mode"],
+            "from": "build",
+            "to": "Building"
+        },
+        {
+            "vars": ["mode"],
+            "from": "plan",
+            "to": "Planning"
+        }
+    ],
+    "presence": {
+        "details": "{modelName} · {mode}",
+        "state": "{contextPercent}% ctx · {promptsCompact} prompts · {mode}",
+        "largeImageText": "{modelName} · {mode}",
+        "smallImageText": "{provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{modelName} · ready",
+                "state": "{promptsCompact} prompts · {elapsed}"
+            },
+            "Working": {
+                "details": "{modelName} · {mode}",
+                "state": "{contextPercent}% ctx · {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "{modelName} · {mode}",
+                "state": "reasoning · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "{modelName} · {mode}",
+                "state": "writing · {promptsCompact} prompts"
+            },
+            "Asking": {
+                "details": "{modelName} · {mode}",
+                "state": "reply needed · {contextPercent}% ctx"
+            },
+            "Compaction": {
+                "details": "{modelName} · {mode}",
+                "state": "rotating context · {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "OpenCode · idle",
+            "state": "No active session"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Ready"
+        }
+    }
+}

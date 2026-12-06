@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "provider-route",
+    "name": "Provider Route",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Shows which provider and model serve the session, useful when you switch backends during the day.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "ROUTE {provider} -> {modelCode}",
+        "state": "{mode} · {effortUpper} · {contextPercent}% ctx",
+        "largeImageText": "{provider} · {modelName}",
+        "smallImageText": "{modelCode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "ROUTE {provider} -> idle",
+                "state": "{modelName} parked · {elapsed}"
+            },
+            "Working": {
+                "details": "ROUTE {provider} -> {modelCode}",
+                "state": "{mode} · {effortUpper} · {contextPercent}% ctx"
+            },
+            "Thinking": {
+                "details": "ROUTE {provider} -> {modelCode}",
+                "state": "reasoning at {effortUpper} · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "ROUTE {provider} -> {modelCode}",
+                "state": "writing in {mode} · {promptsCompact} prompts"
+            },
+            "Asking": {
+                "details": "ROUTE {provider} -> {modelCode}",
+                "state": "awaiting {mode} call · {costCompact}"
+            },
+            "Compaction": {
+                "details": "ROUTE {provider} -> {modelCode}",
+                "state": "sweep at {effortLower} · {contextPercent}%"
+            }
+        },
+        "idle": {
+            "details": "ROUTE -> OpenCode",
+            "state": "no active provider"
+        },
+        "home": {
+            "details": "ROUTE -> OpenCode",
+            "state": "ready to connect"
+        }
+    }
+}

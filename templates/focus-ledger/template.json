@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "focus-ledger",
+    "name": "Focus Ledger",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A quiet engineering ledger that keeps context, cost, and prompt count visible without turning the presence into noise.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "FOCUS/{mode} :: {modelName}",
+        "state": "{contextCompact}/{contextLimitCompact} tok | {costCompact} | {promptsCompact} prompts",
+        "largeImageText": "FOCUS/{mode} :: {modelName}",
+        "smallImageText": "{contextPercent}% context",
+        "byState": {
+            "Waiting for command": {
+                "details": "FOCUS/idle :: {modelName}",
+                "state": "ledger closed | {promptsCompact} prompts | {elapsed}"
+            },
+            "Working": {
+                "details": "FOCUS/{mode} :: {modelName}",
+                "state": "focus active | {contextPercent}% context | {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "FOCUS/deep :: {modelName}",
+                "state": "reasoning pass | {contextPercent}% context | {costCompact}"
+            },
+            "Typing": {
+                "details": "FOCUS/output :: {modelName}",
+                "state": "response stream | {promptsCompact} prompts | {elapsed}"
+            },
+            "Asking": {
+                "details": "FOCUS/paused :: {modelName}",
+                "state": "awaiting approval | {mode} access"
+            },
+            "Compaction": {
+                "details": "FOCUS/reset :: {modelName}",
+                "state": "context rotation | {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "FOCUS/idle :: OpenCode",
+            "state": "no active session"
+        },
+        "home": {
+            "details": "FOCUS/ready :: OpenCode",
+            "state": "ledger waiting"
+        }
+    }
+}

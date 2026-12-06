@@ -130,8 +130,17 @@ socket refused to write (3 attempts, see "Known Bugs").
 - `bin/opencode-rpc.js`: CLI entry point
 - `docs/`: documentation, including `LEGACY-MIGRATIONS.md` for archived
   v1.x and v2.x upgrade instructions
+- `templates/`: shared, data-only presence template catalog. Each accepted
+  template lives in its own directory with author metadata. Run
+  `npm run validate:templates` before changing it. `templates/AGENTS.md` is
+  the mandatory contract for any agent adding or editing a template; read it
+  before opening a template PR.
+- `site/`: static GitHub Pages source for the project home and `/templates/`
+  catalog. `site/generated/` is build output and remains ignored. Run
+  `npm run site:preview` to inspect it locally.
 - `.github/workflows/`: CI
-- `scripts/`: `smoke-test.js`, `syntax-check.js`, `check-pkg.js`
+- `scripts/`: `smoke-test.js`, `syntax-check.js`, `check-pkg.js`, template
+  validation, site generation, and the dependency-free local preview server
 
 ## Activity Log (Phase 1's primary diagnostic surface)
 
@@ -896,13 +905,41 @@ ORDER before proposing a commit:
 7. `CHANGELOG.md` (final, user-facing summary of what changed)
 8. This project-level `AGENTS.md` (if the change affects project
    facts, structure, critical implementation details, or known bugs)
-9. The global `~/.config/opencode/AGENTS.md` (if the change affects
-   general working conventions, not just project specifics)
-10. Commit the changes with a Conventional Commits message
+9. `templates/AGENTS.md` (if the change affects how templates are
+   authored, validated, or reviewed)
+10. The global `~/.config/opencode/AGENTS.md` (if the change affects
+    general working conventions, not just project specifics)
+11. Commit the changes with a Conventional Commits message
 
 Both AGENTS.md files are PART of the maintenance cycle, not
 one-time setup documents. Future agents reading them should trust
 that they reflect the current project state.
+
+## Template Catalog Activity
+
+Templates are reviewed content. `templates/AGENTS.md` is the source of
+truth for template authorship and is enforced by
+`scripts/validate-templates.js`, not by review alone. Anything an agent
+adds there must pass:
+
+```bash
+npm run validate:templates
+npm run site:build
+```
+
+The validator rejects color-based naming (Discord has no text color
+channel), markdown, ANSI escapes, missing states, duplicate
+rendered states, unknown variables, and any field that renders longer
+than Discord's 128-character limit. Do not weaken these checks to make
+a template pass; fix the template instead.
+
+Emoji are allowed in template text. Discord renders them as ordinary
+characters in the activity card, so the validator does not reject them.
+
+The site preview renders all six states and is not a color theme. A
+template changes wording and information priority only. Artwork, card
+surface, font, and colors stay fixed because Discord controls them.
+
 
 ## Lessons Learned (across v2.0.x and v3 design)
 

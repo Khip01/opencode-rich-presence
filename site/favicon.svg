@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="OpenCode Rich Presence">
+    <rect width="32" height="32" rx="7" fill="#14171a"/>
+    <path d="M9 10.5 17.6 16 9 21.5" fill="none" stroke="#fbfbf9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23.4" cy="22" r="3.9" fill="#1c4ed8" stroke="#14171a" stroke-width="2"/>
+</svg>

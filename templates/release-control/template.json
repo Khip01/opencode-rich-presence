@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "release-control",
+    "name": "Release Control",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A release-room presence for build sessions, review gates, context rotation, and the final handoff.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "REL/{mode} :: {modelCode} | {effortCapital}",
+        "state": "status: {state} | {contextPercent}% ctx | {costCompact}",
+        "largeImageText": "REL/{mode} :: {modelName}",
+        "smallImageText": "{state}",
+        "byState": {
+            "Waiting for command": {
+                "details": "REL/idle :: {modelCode}",
+                "state": "handoff complete | {promptsCompact} prmpts | {elapsed}"
+            },
+            "Working": {
+                "details": "REL/build :: {modelCode} | {effortCapital}",
+                "state": "checks running | {contextPercent}% ctx | {costCompact}"
+            },
+            "Thinking": {
+                "details": "REL/plan :: {modelCode}",
+                "state": "dependency graph | {contextCompact} tok | review pending"
+            },
+            "Typing": {
+                "details": "REL/ship :: {modelCode}",
+                "state": "changelog draft | {promptsCompact} prmpts | {elapsed}"
+            },
+            "Asking": {
+                "details": "REL/gate :: {modelCode}",
+                "state": "approval required | {mode} access"
+            },
+            "Compaction": {
+                "details": "REL/pack :: {modelCode}",
+                "state": "context rotation | {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "REL/idle :: OpenCode",
+            "state": "release room clear"
+        },
+        "home": {
+            "details": "REL/ready :: OpenCode",
+            "state": "awaiting a work item"
+        }
+    }
+}

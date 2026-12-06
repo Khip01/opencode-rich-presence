@@ -1,0 +1,250 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://khip01.github.io/opencode-rich-presence/template.schema.json",
+    "title": "OpenCode Rich Presence Template",
+    "description": "Shareable presence metadata and templates for OpenCode Rich Presence.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schemaVersion",
+        "id",
+        "name",
+        "version",
+        "author",
+        "origin",
+        "license",
+        "description",
+        "compatibleWith",
+        "presence"
+    ],
+    "properties": {
+        "schemaVersion": {
+            "const": 1
+        },
+        "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "minLength": 2,
+            "maxLength": 64
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+        },
+        "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "author": {
+            "$ref": "#/$defs/person"
+        },
+        "origin": {
+            "description": "Who actually authored this template.",
+            "type": "string",
+            "enum": [
+                "human",
+                "ai",
+                "hybrid"
+            ]
+        },
+        "contributors": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/person"
+            },
+            "maxItems": 20
+        },
+        "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+        },
+        "compatibleWith": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+        },
+        "homepage": {
+            "type": "string",
+            "format": "uri"
+        },
+        "replacements": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["vars", "from", "to"],
+                "properties": {
+                    "vars": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 12,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "model",
+                                "modelCode",
+                                "modelName",
+                                "modelNameLower",
+                                "effort",
+                                "effortLower",
+                                "effortUpper",
+                                "effortCapital",
+                                "provider",
+                                "mode",
+                                "state",
+                                "sessionId",
+                                "id",
+                                "elapsed",
+                                "context",
+                                "contextCompact",
+                                "contextFull",
+                                "contextFullCompact",
+                                "contextLimit",
+                                "contextLimitCompact",
+                                "contextPercent",
+                                "contextBar",
+                                "contextBarWide",
+                                "cost",
+                                "costCompact",
+                                "prompts",
+                                "promptsCompact",
+                                "idle",
+                                "thinking",
+                                "typing",
+                                "waiting",
+                                "working",
+                                "asking",
+                                "compacting",
+                                "active"
+                            ]
+                        }
+                    },
+                    "from": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "to": {
+                        "type": "string",
+                        "maxLength": 64
+                    }
+                }
+            }
+        },
+        "presence": {
+            "$ref": "#/$defs/presence"
+        }
+    },
+    "$defs": {
+        "person": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "github"],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                },
+                "github": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9-]+$",
+                    "maxLength": 39
+                }
+            }
+        },
+        "templateString": {
+            "type": "string",
+            "maxLength": 512
+        },
+        "stateTemplate": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "_note": {
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "details": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "state": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "largeImageText": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "smallImageText": {
+                    "$ref": "#/$defs/templateString"
+                }
+            },
+            "minProperties": 1
+        },
+        "presence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "details": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "state": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "largeImageText": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "smallImageText": {
+                    "$ref": "#/$defs/templateString"
+                },
+                "byState": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "Waiting for command",
+                        "Working",
+                        "Thinking",
+                        "Typing",
+                        "Asking",
+                        "Compaction"
+                    ],
+                    "properties": {
+                        "Waiting for command": {
+                            "$ref": "#/$defs/stateTemplate"
+                        },
+                        "Working": {
+                            "$ref": "#/$defs/stateTemplate"
+                        },
+                        "Thinking": {
+                            "$ref": "#/$defs/stateTemplate"
+                        },
+                        "Typing": {
+                            "$ref": "#/$defs/stateTemplate"
+                        },
+                        "Asking": {
+                            "$ref": "#/$defs/stateTemplate"
+                        },
+                        "Compaction": {
+                            "$ref": "#/$defs/stateTemplate"
+                        }
+                    }
+                },
+                "idle": {
+                    "$ref": "#/$defs/stateTemplate"
+                },
+                "home": {
+                    "$ref": "#/$defs/stateTemplate"
+                }
+            },
+            "minProperties": 1
+        }
+    }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Shared OpenCode Rich Presence template catalog. Every entry credits its author.">
+    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="Presence templates">
+    <meta property="og:description" content="Shared OpenCode Rich Presence template catalog. Every entry credits its author.">
+    <meta property="og:type" content="website">
+    <title>Templates | OpenCode Rich Presence</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-templates">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="shell">
+        <aside class="rail">
+            <div class="rail-head">
+                <a class="wordmark" href="../">
+                    <img class="rail-mark" src="../favicon.svg" alt="" width="18" height="18">
+                    <span>opencode-rich-presence</span>
+                </a>
+                <span class="rail-kind">Discord presence plugin</span>
+            </div>
+
+            <nav class="rail-nav" aria-label="Primary">
+                <span class="nav-label">Project</span>
+                <a href="../">Overview</a>
+                <a href="../#install">Install</a>
+                <a href="#contribute-title" aria-current="page">Templates</a>
+                <span class="nav-label">Elsewhere</span>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence" target="_blank" rel="noreferrer">GitHub</a>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence/tree/main/docs" target="_blank" rel="noreferrer">Documentation</a>
+                <a class="external-link" href="https://github.com/Khip01/opencode-rich-presence/issues/new?template=template-request.yml" target="_blank" rel="noreferrer">Request a template</a>
+            </nav>
+
+            <div class="rail-foot">
+                <p><span id="rail-version">latest release</span><br>MIT licensed</p>
+                <p class="rail-note">Independent project. Not affiliated with OpenCode or Discord.</p>
+            </div>
+        </aside>
+
+        <div class="column">
+            <header class="topbar">
+                <div class="topbar-inner">
+                    <span class="crumbs">Templates</span>
+                    <span class="topbar-links">
+                        <a href="../">Overview</a>
+                        <a href="#contribute-title">Contribute</a>
+                    </span>
+                </div>
+                <div class="progress" id="scroll-progress" aria-hidden="true"></div>
+            </header>
+
+            <main id="main" class="content">
+                <section class="template-workspace reveal" aria-labelledby="catalog-title">
+                    <header class="template-workspace-head">
+                        <div class="template-workspace-title">
+                            <span class="workspace-kicker">Template catalog</span>
+                            <h1 id="catalog-title">Presence templates.</h1>
+                        </div>
+                        <div class="template-workspace-head-tools">
+                            <div class="filters">
+                            <label class="field">
+                                <span>Search</span>
+                                <input id="template-search" type="search" placeholder="Name, author, or description" autocomplete="off">
+                            </label>
+                            <label class="field" id="template-filter-field" hidden>
+                                <span>Filter</span>
+                                <select id="template-filter">
+                                    <option value="">All visible</option>
+                                </select>
+                            </label>
+                            </div>
+                            <p id="catalog-status" class="status" role="status">Loading templates.</p>
+                        </div>
+                    </header>
+
+                    <div id="template-workspace-body" class="template-workspace-body">
+                        <section class="template-browser" aria-label="Template list">
+                            <ul id="template-list" class="tpl-list tpl-list-grid" aria-busy="true"></ul>
+                        </section>
+
+                        <aside id="template-detail" class="template-detail" aria-labelledby="template-detail-title" hidden>
+                            <div class="template-detail-head">
+                                <div>
+                                    <span class="workspace-kicker">Selected template</span>
+                                    <h2 id="template-detail-title">Template detail</h2>
+                                </div>
+                                <button id="template-detail-close" class="icon-button" type="button" aria-label="Close template detail">×</button>
+                            </div>
+                            <div id="template-detail-content" class="template-detail-content"></div>
+                        </aside>
+                    </div>
+
+                    <nav id="template-pagination" class="pagination" aria-label="Template pages" hidden></nav>
+                </section>
+
+                <section class="block reveal" aria-labelledby="contribute-title">
+                    <h2 id="contribute-title">Contribute a presence template</h2>
+                    <p>
+                        Send an idea through the request form, or open a pull
+                        request with a folder under <code>templates/</code>. An
+                        accepted template needs a matching <code>id</code>, an
+                        author, a license, and a valid <code>presence</code> object.
+                    </p>
+                    <div class="row-actions">
+                        <a class="button" href="https://github.com/Khip01/opencode-rich-presence/issues/new?template=template-request.yml" target="_blank" rel="noreferrer">Request a template</a>
+                        <button id="copy-ai-instructions" class="button" type="button">Copy AI contribution instructions</button>
+                    </div>
+                    <pre id="ai-contribution-instructions" class="copy-source">Create one OpenCode Rich Presence template file at templates/&lt;id&gt;/template.json.
+
+Follow these rules exactly:
+- Use schemaVersion 1 and lowercase kebab-case id matching the directory name.
+- Include name, version, author, origin, license, description, compatibleWith, and presence.
+- Set origin to human, hybrid, or ai honestly.
+- Define all six states: Waiting for command, Working, Thinking, Typing, Asking, and Compaction. Also define idle and home.
+- Use only supported template variables. Keep rendered Discord fields under 128 characters.
+- Use plain text only. No Markdown, ANSI escapes, or color/theme claims. Emoji are allowed and render as normal Discord text.
+- Add replacements only when they affect a variable used by the template. Wildcards may appear only at the beginning or end of from.
+- Do not add scripts, shell commands, credentials, images, or extra files.
+
+After writing the file, run npm run validate:templates and npm run site:build. Fix every validation error before presenting the file.</pre>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <p>Templates are data only. They cannot run commands.</p>
+                <p>
+                    <a href="../">Back to overview</a>
+                    <a href="https://github.com/Khip01/opencode-rich-presence/blob/main/LICENSE">MIT license</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="compare-bar" class="compare-bar" hidden>
+        <span id="compare-summary" class="compare-summary"></span>
+        <button id="compare-open" class="button primary" type="button" disabled>Compare</button>
+        <button id="compare-clear" class="button" type="button">Clear</button>
+    </div>
+
+    <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title">
+        <div class="compare-dialog-head">
+            <h2 id="compare-title">Compare templates</h2>
+            <form method="dialog">
+                <button class="button">Close</button>
+            </form>
+        </div>
+        <div id="compare-grid" class="compare-grid"></div>
+    </dialog>
+
+    <dialog id="json-dialog" class="json-dialog" aria-labelledby="json-dialog-title">
+        <div class="json-dialog-head">
+            <div>
+                <span class="workspace-kicker">Config JSON</span>
+                <h2 id="json-dialog-title">Template config</h2>
+            </div>
+            <button id="json-dialog-close" class="icon-button" type="button" aria-label="Close config JSON">×</button>
+        </div>
+        <pre id="json-dialog-code" class="json-code json-code-large"></pre>
+        <div class="json-dialog-actions">
+            <button id="json-dialog-copy" class="button primary" type="button">Copy JSON</button>
+            <form method="dialog">
+                <button class="button">Close</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script src="../assets/site.js" defer></script>
+    <script src="../assets/discord-preview.js" defer></script>
+    <script src="../assets/templates.js" defer></script>
+</body>
+</html>

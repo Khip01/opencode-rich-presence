@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "session-clock",
+    "name": "Session Clock",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Reads as a stopwatch: elapsed time first, then the one number that matters for the current phase.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "{elapsed} ELAPSED // {state}",
+        "state": "{promptsCompact} prompts · {contextPercent}% ctx",
+        "largeImageText": "{elapsed} session elapsed",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{elapsed} elapsed // session parked",
+                "state": "{promptsCompact} prompts · {costCompact}"
+            },
+            "Working": {
+                "details": "{elapsed} elapsed // turn running",
+                "state": "ctx {contextPercent}% · {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "{elapsed} elapsed // reasoning",
+                "state": "{contextCompact} tok in view"
+            },
+            "Typing": {
+                "details": "{elapsed} elapsed // response",
+                "state": "{promptsCompact} prompts · {costCompact}"
+            },
+            "Asking": {
+                "details": "{elapsed} elapsed // paused",
+                "state": "operator input · {mode} access"
+            },
+            "Compaction": {
+                "details": "{elapsed} elapsed // rotate",
+                "state": "{contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "0:00 elapsed // OpenCode",
+            "state": "session not started"
+        },
+        "home": {
+            "details": "0:00 elapsed // OpenCode",
+            "state": "ready for input"
+        }
+    }
+}

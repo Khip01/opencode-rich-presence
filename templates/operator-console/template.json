@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "operator-console",
+    "name": "Operator Console",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A restrained terminal-style presence for people who want every OpenCode state to read like a live operator console.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "[{mode}] {modelName} :: {effortCapital} effort",
+        "state": "> {state} | {contextPercent}% ctx | {promptsCompact} prmpts",
+        "largeImageText": "[{mode}] {modelName}",
+        "smallImageText": "{state}",
+        "byState": {
+            "Waiting for command": {
+                "details": "[idle] {modelName}",
+                "state": "> ready | {promptsCompact} prmpts | {elapsed}"
+            },
+            "Working": {
+                "details": "[run] {modelName} :: {mode}",
+                "state": ">> tools | ctx {contextPercent}% | {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "[plan] {modelName}",
+                "state": ".. reasoning | ctx {contextPercent}% | {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "[out] {modelName}",
+                "state": ".... writing | {contextPercent}% | {promptsCompact} prmpts"
+            },
+            "Asking": {
+                "details": "[hold] {modelName}",
+                "state": "!? approval required | {mode} access"
+            },
+            "Compaction": {
+                "details": "[gc] {modelName}",
+                "state": "[] compacting | {contextCompact}/{contextLimitCompact} tok"
+            }
+        },
+        "idle": {
+            "details": "[idle] OpenCode",
+            "state": "> no active session"
+        },
+        "home": {
+            "details": "[boot] OpenCode",
+            "state": "> ready for command"
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "incident-console",
+    "name": "Incident Console",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "A serious incident-room readout for long-running sessions where the next action and operator gate matter most.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "INCIDENT::{modelName} [{mode}]",
+        "state": "status: {state} | ctx {contextPercent}% | {elapsed}",
+        "largeImageText": "INCIDENT::{modelName}",
+        "smallImageText": "{state}",
+        "byState": {
+            "Waiting for command": {
+                "details": "INCIDENT::clear",
+                "state": "status: resolved | no active session"
+            },
+            "Working": {
+                "details": "INCIDENT::{modelName} [active]",
+                "state": "status: executing | tool work in progress"
+            },
+            "Thinking": {
+                "details": "INCIDENT::{modelName} [triage]",
+                "state": "status: reasoning | evidence under review"
+            },
+            "Typing": {
+                "details": "INCIDENT::{modelName} [response]",
+                "state": "status: reporting | {promptsCompact} prmpts"
+            },
+            "Asking": {
+                "details": "INCIDENT::{modelName} [blocked]",
+                "state": "status: operator input required | {mode} access"
+            },
+            "Compaction": {
+                "details": "INCIDENT::{modelName} [archive]",
+                "state": "status: context rotation | {contextCompact}/{contextLimitCompact}"
+            }
+        },
+        "idle": {
+            "details": "INCIDENT::clear",
+            "state": "status: no active incident"
+        },
+        "home": {
+            "details": "INCIDENT::standby",
+            "state": "status: console ready"
+        }
+    }
+}

@@ -1,0 +1,70 @@
+{
+    "schemaVersion": 1,
+    "id": "session-signature",
+    "name": "Session Signature",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "human",
+    "license": "MIT",
+    "description": "Model, effort, and mode on the first line, then state, context, and prompt count on the second, with the free-tier suffixes trimmed off the model name.",
+    "compatibleWith": ">=3.6.7",
+    "replacements": [
+        {
+            "vars": ["modelName"],
+            "from": "* Free*",
+            "to": ""
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*free*",
+            "to": ""
+        }
+    ],
+    "presence": {
+        "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+        "state": "{state}  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts",
+        "largeImageText": "Context: {context} / {contextLimit} tokens",
+        "smallImageText": "Provider: {provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Completed!  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            },
+            "Working": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Working  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            },
+            "Thinking": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Thinking  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            },
+            "Typing": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Typing  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            },
+            "Asking": {
+                "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Asking  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            },
+            "Compaction": {
+                "details": "{modelName} · ({mode}) {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+                "state": "Compacting context  · {contextCompact}/{contextLimitCompact} tok  · {prompts} prmpts"
+            }
+        },
+        "idle": {
+            "details": "{modelName|OpenCode} ({mode|standby})  · $0 spent",
+            "state": "Completed!  · {contextCompact|0}/{contextLimitCompact|0} tok  · {prompts|0} prmpts",
+            "largeImageText": "Context: {context|0} / {contextLimit|0} tokens",
+            "smallImageText": "Provider: {provider|Local}"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Ready",
+            "largeImageText": "OpenCode",
+            "smallImageText": "Waiting..."
+        }
+    }
+}

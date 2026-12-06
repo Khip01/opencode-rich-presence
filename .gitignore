@@ -18,6 +18,10 @@ Thumbs.db
 # Local session notes
 docs/SESSION-CHECKPOINT.md
 
+# GitHub Pages build output. The Pages workflow generates this directory from
+# the source templates before uploading the site artifact.
+site/generated/
+
 # OS
 .DS_Store
 Thumbs.db

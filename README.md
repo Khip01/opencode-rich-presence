@@ -167,9 +167,12 @@ following the [existing config instructions](./docs/CUSTOMIZATION.md#existing-co
 
 ## Documentation
 
+- [Project website](https://khip01.github.io/opencode-rich-presence/)
+- [Presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/)
 - [Installation guide](./docs/INSTALL.md)
 - [CLI reference](./docs/CLI-REFERENCE.md)
 - [Customization guide](./docs/CUSTOMIZATION.md)
+- [Template guide](./docs/TEMPLATES.md)
 - [Troubleshooting](./docs/TROUBLESHOOTING.md)
 - [Platform notes](./docs/PLATFORM-NOTES.md)
 - [Architecture](./docs/ARCHITECTURE.md)

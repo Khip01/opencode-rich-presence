@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "cost-meter",
+    "name": "Cost Meter",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Puts session spend first, so every Discord glance answers what this conversation has cost so far.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "SPEND {costCompact} // {modelName}",
+        "state": "{contextPercent}% ctx · {promptsCompact} prompts",
+        "largeImageText": "{costCompact} session spend",
+        "smallImageText": "{provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "SPEND {costCompact} // idle",
+                "state": "last session · {promptsCompact} prompts"
+            },
+            "Working": {
+                "details": "SPEND {costCompact} // {modelName}",
+                "state": "turn in flight · {contextCompact} tok"
+            },
+            "Thinking": {
+                "details": "SPEND {costCompact} // reasoning",
+                "state": "no output yet · {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "SPEND {costCompact} // writing",
+                "state": "streaming · {promptsCompact} prompts"
+            },
+            "Asking": {
+                "details": "SPEND {costCompact} // hold",
+                "state": "awaiting approval · {mode} access"
+            },
+            "Compaction": {
+                "details": "SPEND {costCompact} // gc",
+                "state": "context sweep · {contextCompact}/{contextLimitCompact}"
+            }
+        },
+        "idle": {
+            "details": "SPEND // OpenCode",
+            "state": "no active session"
+        },
+        "home": {
+            "details": "SPEND // OpenCode",
+            "state": "session not started"
+        }
+    }
+}

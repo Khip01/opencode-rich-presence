@@ -16,6 +16,11 @@ AGENTS.md
 # CI / workflows
 .github/
 
+# Template catalog and GitHub Pages website. These are repository content,
+# not runtime files needed by the npm package.
+templates/
+site/
+
 # Local agent settings and session notes
 .claude/
 docs/SESSION-CHECKPOINT.md

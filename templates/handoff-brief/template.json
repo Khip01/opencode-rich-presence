@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "handoff-brief",
+    "name": "Handoff Brief",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "ai",
+    "license": "MIT",
+    "description": "Frames the session as a handoff: what phase the agent reached and what the operator should pick up next.",
+    "compatibleWith": ">=3.6.7",
+    "presence": {
+        "details": "HANDOFF // {state}",
+        "state": "{promptsCompact} prompts · {contextPercent}% ctx",
+        "largeImageText": "Handoff brief · {modelName}",
+        "smallImageText": "{mode}",
+        "byState": {
+            "Waiting for command": {
+                "details": "HANDOFF // {state}",
+                "state": "{promptsCompact} prompts · session {elapsed}"
+            },
+            "Working": {
+                "details": "HANDOFF // {state}",
+                "state": "delegated turn · {contextPercent}% ctx"
+            },
+            "Thinking": {
+                "details": "HANDOFF // {state}",
+                "state": "reviewing {contextCompact} tok"
+            },
+            "Typing": {
+                "details": "HANDOFF // {state}",
+                "state": "{promptsCompact} prompts · {costCompact}"
+            },
+            "Asking": {
+                "details": "{{#if asking}}HANDOFF // operator needed{{else}}HANDOFF // {state}{{/if}}",
+                "state": "{mode} decision · {contextPercent}% ctx"
+            },
+            "Compaction": {
+                "details": "HANDOFF // {state}",
+                "state": "memory trim · {contextCompact}/{contextLimitCompact}"
+            }
+        },
+        "idle": {
+            "details": "HANDOFF // idle",
+            "state": "nothing queued"
+        },
+        "home": {
+            "details": "HANDOFF // OpenCode",
+            "state": "ready for work"
+        }
+    }
+}
