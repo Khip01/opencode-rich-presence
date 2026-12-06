@@ -7,6 +7,90 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-07
+
+Minor release. Adds a shared presence template catalog, a project website, and
+new context gauge variables while keeping the v3 daemon architecture and
+existing configuration format compatible.
+
+### Added
+
+- **Project website**: add a GitHub Pages landing page with installation
+  guidance, supported-state documentation, and a Discord-style live preview.
+- **Shared template catalog**: add 22 data-only presence templates with author
+  credits, origin badges, descriptions, previews, replacement examples, and
+  copy-ready JSON for `discord-config.json`.
+- **Template discovery tools**: add search, pagination, browser-local save and
+  hide marks, two-template comparison, deep links, and a responsive detail
+  sidebar with source JSON and download actions.
+- **Template authoring contract**: add a JSON schema, catalog documentation,
+  contribution instructions, an issue form for template requests, and a
+  validator that checks metadata, states, variables, field length, and
+  replacement rules.
+- **Context gauges**: add `{contextBar}` and `{contextBarWide}` variables for
+  ten-cell and twenty-cell live context bars. The runtime and website preview
+  use the same rendering logic.
+- **Session Signature**: add the maintainer's config-derived template as the
+  first catalog and homepage entry.
+- **GitHub Pages deployment**: add a workflow that validates templates,
+  generates the catalog data, and deploys the static website.
+
+### Changed
+
+- **Customization workflow**: document how to browse the template catalog,
+  copy a template payload, and merge `presence` and `replacements` into an
+  existing config without overwriting app, image, or currency settings.
+- **Template origin**: require each catalog entry to declare `human`,
+  `hybrid`, or `ai` origin metadata and show that origin beside the author.
+- **Preview layout**: keep the Discord mockup proportions while adding compact
+  previews to homepage tiles and two-column catalog layouts when details are
+  open.
+- **Package boundary**: keep the website and template catalog in the
+  repository while excluding them, along with generated Pages data, from the
+  npm package.
+- **CI coverage**: run catalog validation and site generation alongside the
+  existing runtime, daemon, platform, and packaging tests.
+
+### Fixed
+
+- **Template preview alignment**: normalize Discord tab boxes so active and
+  inactive labels share the same baseline and underline position.
+- **Catalog detail state**: make the selected card, detail toggle, URL hash,
+  and sidebar state agree when opening and closing a template.
+- **Deep-link navigation**: open a template on the correct catalog page and
+  scroll its card into view, including cards beyond the first page.
+- **Sidebar usability**: keep the detail close control reachable with a sticky
+  header that compacts while the detail panel scrolls.
+- **Responsive homepage tiles**: keep title and author content inset and
+  aligned with the card edges while preserving readable compact previews on
+  smaller screens.
+- **Emoji validation**: allow emoji in rendered Discord text while continuing
+  to reject Markdown markers and ANSI escape sequences.
+
+### Tests
+
+- Add 38 catalog regression checks covering preview rendering, variables,
+  context gauges, origins, replacement rules, schema validation, and committed
+  catalog integrity.
+- Extend the full test and syntax gates to include template validation and site
+  generation.
+- Verify the website at desktop, tablet, and mobile widths, including anchor
+  navigation, deep links, detail toggling, sticky headers, tab alignment, and
+  homepage tile previews.
+
+### Upgrade notes
+
+- Existing `discord-config.json` files remain valid. No migration is required
+  to install v3.7.0.
+- Use `opencode-rpc update --stable` for an existing installation, or follow
+  the [installation guide](docs/INSTALL.md) for a fresh install.
+- The catalog is a source of ready-to-use configuration ideas. Copy only the
+  `presence` and optional `replacements` payload into your config, and keep
+  your own Discord application, image, currency, and unrelated settings.
+- The `Context Gauge` template uses the new context bar variables and requires
+  v3.7.0 or newer. Templates that use existing variables remain compatible with
+  their declared minimum version.
+
 ## [3.6.7] - 2026-11-16
 
 Patch release. Adds protected OpenCode v2 `Asking` and `Compaction` Rich
@@ -1620,6 +1704,8 @@ v1.0.0 is preserved as `opencode-rich-presence-v1.0.0-legacy-linux-only` on the 
 - Configurable via `discord-config.json` + env vars.
 - Documentation: README, SETUP, ARCHITECTURE, CUSTOMIZATION, TROUBLESHOOTING.
 
+[Unreleased]: https://github.com/Khip01/opencode-rich-presence/compare/v3.7.0...HEAD
+[3.7.0]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v3.7.0
 [2.0.7]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v2.0.7
 [2.1.0]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v2.1.0
 [2.0.9]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v2.0.9

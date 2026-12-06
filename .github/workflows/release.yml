@@ -19,13 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.ref_name, '-rc') && !contains(github.ref_name, '-beta') && !contains(github.ref_name, '-alpha') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           registry-url: "https://registry.npmjs.org"
 
@@ -91,7 +91,7 @@ jobs:
           echo "Set the NPM_TOKEN secret in repo settings to enable auto-publish."
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: ${{ github.ref_name }}
           files: opencode-rich-presence-*.tgz
@@ -141,6 +141,14 @@ jobs:
             opencode-rpc update --ref ${{ github.ref_name }}    # install a specific tag, branch, or SHA
             opencode-rpc update --repo <fork>      # install from a fork
             ```
+
+            ## Website and presence templates
+
+            Explore the [project website](https://khip01.github.io/opencode-rich-presence/)
+            for an overview, installation guidance, and a Discord preview.
+            Browse the [presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/)
+            for ready-to-use configurations that can be copied into
+            `discord-config.json`.
 
             ## What's in ${{ github.ref_name }}
 

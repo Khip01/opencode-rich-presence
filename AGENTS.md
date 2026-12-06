@@ -9,13 +9,13 @@ need to navigate this codebase safely.
 
 - **Plugin name**: `opencode-rich-presence`
 - **CLI command**: `opencode-rpc`
-- **Latest version**: v3.6.7 (the v3 daemon-based push
+- **Latest version**: v3.7.0 (the v3 daemon-based push
   architecture). v3 adds the daemon architecture that holds a
   single Discord connection for the whole machine; OpenCode
   plugin instances connect to it via the local IPC endpoint and
   forward their rendered presence payload.
-- **Latest stable release on `main`**: v3.6.7 (tag
-  `v3.6.7`). `redesign/v3-daemon` has been merged into
+- **Latest stable release on `main`**: v3.7.0 (tag
+  `v3.7.0`). `redesign/v3-daemon` has been merged into
   `main`. v3 uses the daemon architecture that holds a single
   Discord connection for the whole machine.
 - **Legacy stable (v2.x)**: v2.1.1 (tag `v2.1.1`). Still tagged
@@ -38,7 +38,7 @@ need to navigate this codebase safely.
   `NPM_TOKEN` secret enables auto-publish to npmjs.com on
   tagged releases.
 - **Repository**: github.com/Khip01/opencode-rich-presence
-- **Default branch**: `main` (currently v3.6.7)
+- **Default branch**: `main` (currently v3.7.0)
 - **Active dev branch**: `main` (v3 redesign merged from
   `redesign/v3-daemon`)
 - **Plugin author Discord App ID** (default fallback in
@@ -179,20 +179,19 @@ monitoring.
 
 ## Distribution Workflow
 
-v3 distributes via `opencode-rpc update --ref <ref>` for branches
-and SHAs (recommended; sidesteps npm v11's git-dep symlink bug),
-and via `npm install -g <repo>#<tag>` for stable tags. The CLI's
-`update` family does a clean clone+pack+tarball install that works
-around the npm v11 bug.
+v3 distributes stable builds through the curl installer or a GitHub Release
+tarball. Once `opencode-rpc` is already installed, the CLI's `update` family
+can install stable tags, branches, or SHAs by cloning, packing, and installing
+a local tarball. This sidesteps npm v11's git-dep symlink bug.
 
 **Install paths** (in recommended order):
 
 | Audience | Command |
 |----------|---------|
 | End user (fresh install, stable) | `curl -fsSL https://raw.githubusercontent.com/Khip01/opencode-rich-presence/main/install.sh \| bash` |
-| End user (pin to a specific version) | `curl ... \| ORP_VERSION=v3.6.7 bash` |
+| End user (pin to a specific version) | `curl ... \| ORP_VERSION=v3.7.0 bash` |
 | End user (auto-resolve latest stable, requires existing install) | `opencode-rpc update` |
-| User (upgrade, v3 release) | `opencode-rpc update --ref v3.6.7 && opencode-rpc install` |
+| User (upgrade, v3 release) | `opencode-rpc update --ref v3.7.0 && opencode-rpc install` |
 | Developer (v3 main branch, requires existing install) | `opencode-rpc update --dev main && opencode-rpc install` |
 | Developer (track a branch, requires existing install) | `opencode-rpc update --dev <branch> && opencode-rpc install` |
 | Developer (specific commit SHA, requires existing install) | `opencode-rpc update --ref <sha> && opencode-rpc install` |
@@ -233,7 +232,7 @@ The CLI commands are:
    for switching back from --dev mode.
 4. `opencode-rpc update --dev [BRANCH]`: developer-only upgrade.
      Installs the latest commit on BRANCH (defaults to `main`,
-     which is currently v3.6.7).
+     which is currently v3.7.0).
 5. `opencode-rpc update --ref REF`: install a specific git ref
    (tag, branch, or commit SHA). Works for any ref including short
    SHAs (`--ref 471ce94`) and full SHAs.
@@ -259,14 +258,13 @@ The CLI commands are:
    `presence-activity.log`, `presence-state-pid*.txt`, and the
    presence state marker.
 
-**Why git install is the primary install path**:
+**Why the local tarball path is the primary install path**:
 
-- Single source of truth (the repo); no separate tarball to keep
-  in sync with source.
-- Avoids cluttering the GitHub Releases sidebar with `-rc` pre-release
-  tags while iterating.
-- The CLI's `update` family handles all ref types uniformly and
-  works around the npm v11 git-dep symlink bug.
+- It gives fresh installs a real package directory and a working
+  `opencode-rpc` binary symlink.
+- It avoids npm v11's broken global git-dependency path.
+- The CLI's `update` family still handles branches, tags, and SHAs uniformly
+  by producing the tarball locally before installation.
 
 **GitHub Releases**:
 
@@ -289,9 +287,9 @@ Known workflow pitfalls (already fixed but easy to reintroduce):
 Tags accepted: `v*` (e.g. `v3.1.0`) and `[0-9]*` (e.g.
 `3.1.4-phase2`). Tags containing `-rc`, `-beta`, or `-alpha` are
 filtered out via job-level `if: ${{ !contains(...) }}` so pre-release
-noise does not pollute the Releases sidebar. The tarball is for
-offline / air-gapped installs and optional npm publish; the git URL +
-CLI install path remains canonical.
+noise does not pollute the Releases sidebar. The tarball is the canonical
+release artifact for offline / air-gapped installs and the curl installer;
+the CLI uses the same tarball workflow for upgrades and development refs.
 
 ## Critical Implementation Details (Phase 1)
 

@@ -10,7 +10,7 @@
     "origin": "ai",
     "license": "MIT",
     "description": "Draws the context window as a live block gauge, so the remaining room is visible before it becomes urgent.",
-    "compatibleWith": ">=3.6.7",
+    "compatibleWith": ">=3.7.0",
     "presence": {
         "details": "CONTEXT {contextPercent}% // {modelName}",
         "state": "[{contextBar}] {contextCompact}/{contextLimitCompact} tok",
