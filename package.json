@@ -1,7 +1,7 @@
 {
   "name": "opencode-rich-presence",
   "version": "3.6.7",
-  "description": "OpenCode plugin + daemon that pushes AI session state to Discord via a single persistent connection.",
+  "description": "Cross-platform Discord Rich Presence plugin and daemon for OpenCode AI with ready-to-use presence templates.",
   "type": "module",
   "main": "./src/plugin/index.js",
   "bin": {
@@ -64,5 +64,5 @@
   "bugs": {
     "url": "https://github.com/Khip01/opencode-rich-presence/issues"
   },
-  "homepage": "https://github.com/Khip01/opencode-rich-presence#readme"
+  "homepage": "https://khip01.github.io/opencode-rich-presence/"
 }

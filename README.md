@@ -1,10 +1,19 @@
 # OpenCode Rich Presence
 
-Show your OpenCode session in Discord.
+Show your OpenCode session in Discord with a cross-platform plugin and daemon.
 
 <img width="449" height="190" alt="image" src="https://github.com/user-attachments/assets/ef8233c2-aa6e-48a5-be98-e0ec58691376" />
 
 **Current release: v3.6.7**
+
+Curious what it looks like on Discord? The
+[project website](https://khip01.github.io/opencode-rich-presence/) shows the
+presence in action and walks you through the install.
+
+Want to try a different layout? The
+[presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/)
+has a selection of ready-to-use templates you can copy straight into your
+`discord-config.json`.
 
 OpenCode Rich Presence gives your Discord profile a live view of what
 OpenCode is doing. It can show the model, current activity, context
@@ -19,6 +28,8 @@ usage, cost, and elapsed time.
 - Presence clears automatically once every OpenCode window has been
   closed, including abrupt client exits
 - Customizable presence templates
+- A variety of validated presence templates with author credits, previews,
+  search, and copy-ready JSON
 - Native OpenCode v2 `Asking` and `Compaction` presence states
 - Built-in activity logs for troubleshooting
 - OpenCode v1 and v2 support
@@ -159,6 +170,12 @@ Example:
   }
 }
 ```
+
+If you want to try a different layout before writing one yourself, browse the
+[presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/).
+It contains a variety of ready-to-use presence templates with Discord-style
+previews. Open a template, copy its JSON, and merge it into your
+`discord-config.json`.
 
 See the [customization guide](./docs/CUSTOMIZATION.md) for available
 variables, conditionals, and replacements. Users upgrading from an older

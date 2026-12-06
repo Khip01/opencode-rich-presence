@@ -33,6 +33,39 @@
 | `replacements` | Wildcard text replacements on template variables (see Replacements) |
 | `presence` | Template overrides (see below) |
 
+## Presence Template Catalog
+
+You can start from an existing design instead of building every presence field
+from scratch. The [presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/)
+contains a variety of ready-to-use templates for `discord-config.json`.
+
+Each catalog entry includes:
+
+- A Discord-style preview that cycles through the supported activity states.
+- The template name, author credit, and origin badge.
+- A detail view with the template description and replacement examples.
+- Paste-ready JSON that can be copied directly from the catalog.
+
+### Applying a catalog template
+
+1. Open the [presence template catalog](https://khip01.github.io/opencode-rich-presence/templates/).
+2. Open a template's detail view and review its preview, description, and replacement examples.
+3. Select `Copy JSON`. The copied payload contains the `presence` object and,
+   when the template uses them, the top-level `replacements` array. Catalog
+   metadata such as the author, origin, version, and description is not part of
+   this paste-ready payload.
+4. Open `~/.config/opencode/discord-config.json` and merge the copied keys into
+   your existing configuration. Replace `presence`, and add or replace
+   `replacements` only when the template includes that key.
+5. Keep your own `discordAppId`, image settings, currency, and any other
+   configuration outside those keys.
+6. Restart OpenCode if the new wording is not reflected immediately.
+
+The catalog templates are starting points, not locked themes. You can edit the
+copied variables, state text, conditionals, and replacement rules to fit your
+workflow. The [template guide](./TEMPLATES.md) explains the catalog format and
+how to contribute a new template.
+
 ## Available Variables
 
 | Variable | Example | Description |
