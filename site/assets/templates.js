@@ -492,11 +492,25 @@ function syncListSelection() {
     }
 }
 
-// Shrink the detail header once the panel is scrolled, so the close button
-// stays reachable without eating the preview area.
-detail?.addEventListener("scroll", () => {
-    detail.classList.toggle("is-scrolled", detail.scrollTop > 24);
-}, { passive: true });
+// Shrink the detail header once the panel is clearly scrolled, so the close
+// button stays reachable without eating the preview area. Use separate enter
+// and exit thresholds. A single threshold sits inside the header's own layout
+// transition and can make the class toggle back and forth while the user is
+// near that point.
+const DETAIL_HEADER_COMPACT_AT = 48;
+const DETAIL_HEADER_EXPANDED_AT = 4;
+
+function syncDetailHeader() {
+    if (!detail || detail.hidden) return;
+    const compact = detail.classList.contains("is-scrolled");
+    if (!compact && detail.scrollTop >= DETAIL_HEADER_COMPACT_AT) {
+        detail.classList.add("is-scrolled");
+    } else if (compact && detail.scrollTop <= DETAIL_HEADER_EXPANDED_AT) {
+        detail.classList.remove("is-scrolled");
+    }
+}
+
+detail?.addEventListener("scroll", syncDetailHeader, { passive: true });
 
 function buildRow(item) {
     const row = node("li", "tpl-item");
