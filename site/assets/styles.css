@@ -920,6 +920,18 @@ p {
     transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), opacity 150ms var(--ease);
 }
 
+.button-icon {
+    display: block;
+    flex: 0 0 auto;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    width: 15px;
+}
+
 .button:hover {
     border-color: var(--text);
     text-decoration: none;
@@ -935,7 +947,8 @@ p {
     opacity: 0.88;
 }
 
-.button.is-copied {
+.button.is-copied,
+.copy.is-copied {
     background: #2e7d5b;
     border-color: #65d39a;
     color: #f1fff7;
@@ -1073,14 +1086,17 @@ code {
 }
 
 .copy {
+    align-items: center;
     background: transparent;
     border: 0;
     border-left: 1px solid var(--rule);
     color: var(--muted);
     cursor: pointer;
+    display: inline-flex;
     font: 400 11.5px/1 var(--mono);
+    gap: var(--s2);
     padding: 0 var(--s4);
-    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     white-space: nowrap;
 }
 

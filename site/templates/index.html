@@ -110,7 +110,10 @@
                     </p>
                     <div class="row-actions">
                         <a class="button" href="https://github.com/Khip01/opencode-rich-presence/issues/new?template=template-request.yml" target="_blank" rel="noreferrer">Request a template</a>
-                        <button id="copy-ai-instructions" class="button" type="button">Copy AI contribution instructions</button>
+                        <button id="copy-ai-instructions" class="button" type="button" aria-label="Copy AI contribution instructions">
+                            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h10v10H8z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span class="button-label">Copy AI contribution instructions</span>
+                        </button>
                     </div>
                     <pre id="ai-contribution-instructions" class="copy-source">Create one OpenCode Rich Presence template file at templates/&lt;id&gt;/template.json.
 
@@ -164,7 +167,10 @@ After writing the file, run npm run validate:templates and npm run site:build. F
         </div>
         <pre id="json-dialog-code" class="json-code json-code-large"></pre>
         <div class="json-dialog-actions">
-            <button id="json-dialog-copy" class="button primary" type="button">Copy JSON</button>
+            <button id="json-dialog-copy" class="button primary" type="button" aria-label="Copy the displayed config JSON">
+                <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h10v10H8z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span class="button-label">Copy JSON</span>
+            </button>
             <form method="dialog">
                 <button class="button">Close</button>
             </form>

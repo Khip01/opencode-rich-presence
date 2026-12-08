@@ -136,19 +136,14 @@ function startFeaturedPreview(items) {
 }
 
 if (copyButton) {
+    window.ORP?.configureCopyButton?.(copyButton, "Copy", {
+        ariaLabel: "Copy install command",
+        tooltip: "Copy install command",
+    });
     copyButton.addEventListener("click", async () => {
         const source = document.getElementById(copyButton.dataset.copy);
         if (!source) return;
-        const original = copyButton.textContent;
-        try {
-            await navigator.clipboard.writeText(source.textContent.trim());
-            copyButton.textContent = "Copied";
-        } catch {
-            copyButton.textContent = "Select and copy";
-        }
-        setTimeout(() => {
-            copyButton.textContent = original;
-        }, 1600);
+        await window.ORP?.copyTextToClipboard?.(copyButton, source.textContent.trim(), { duration: 1600 });
     });
 }
 

@@ -3,6 +3,97 @@
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const progress = document.querySelector("#scroll-progress");
 
+    const COPY_ICON_PATHS = {
+        copy: "M8 8h10v10H8z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
+        check: "M5 12l4 4L19 6",
+    };
+    const copyResetTimers = new WeakMap();
+
+    function copyIcon(kind) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.classList.add("button-icon");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", COPY_ICON_PATHS[kind] || COPY_ICON_PATHS.copy);
+        svg.append(path);
+        return svg;
+    }
+
+    function renderCopyButton(button, kind, label) {
+        const text = document.createElement("span");
+        text.className = "button-label";
+        text.textContent = label;
+        button.replaceChildren(copyIcon(kind), text);
+    }
+
+    function clearCopyResetTimer(button) {
+        const timer = copyResetTimers.get(button);
+        if (timer === undefined) return;
+        window.clearTimeout(timer);
+        copyResetTimers.delete(button);
+    }
+
+    function restoreCopyButton(button) {
+        clearCopyResetTimer(button);
+        renderCopyButton(button, "copy", button.dataset.copyLabel || "Copy");
+        button.classList.remove("is-copied");
+        button.setAttribute("aria-label", button.dataset.copyAriaLabel || button.dataset.copyLabel || "Copy");
+        if (button.dataset.copyTooltip) button.dataset.tooltip = button.dataset.copyTooltip;
+        else button.removeAttribute("data-tooltip");
+    }
+
+    function configureCopyButton(button, label, { ariaLabel = label, tooltip = "" } = {}) {
+        if (!button) return button;
+        clearCopyResetTimer(button);
+        button.dataset.copyLabel = label;
+        button.dataset.copyAriaLabel = ariaLabel;
+        if (tooltip) {
+            button.dataset.copyTooltip = tooltip;
+            button.dataset.tooltip = tooltip;
+        } else {
+            delete button.dataset.copyTooltip;
+            button.removeAttribute("data-tooltip");
+        }
+        renderCopyButton(button, "copy", label);
+        button.setAttribute("aria-label", ariaLabel);
+        return button;
+    }
+
+    function setCopyButtonStatus(button, status, duration = 1800) {
+        if (!button) return;
+        clearCopyResetTimer(button);
+        if (status === "copied") {
+            renderCopyButton(button, "check", "Copied");
+            button.classList.add("is-copied");
+            button.setAttribute("aria-label", "Copied to clipboard");
+            if (button.dataset.copyTooltip) button.dataset.tooltip = "Copied to clipboard";
+        } else if (status === "failed") {
+            renderCopyButton(button, "copy", "Copy failed");
+            button.classList.remove("is-copied");
+            button.setAttribute("aria-label", "Copy failed");
+            if (button.dataset.copyTooltip) button.dataset.tooltip = "Copy failed";
+        } else {
+            restoreCopyButton(button);
+            return;
+        }
+        copyResetTimers.set(button, window.setTimeout(() => {
+            copyResetTimers.delete(button);
+            restoreCopyButton(button);
+        }, duration));
+    }
+
+    async function copyTextToClipboard(button, text, { duration = 1800 } = {}) {
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopyButtonStatus(button, "copied", duration);
+            return true;
+        } catch {
+            setCopyButtonStatus(button, "failed", duration);
+            return false;
+        }
+    }
+
     // Shared tooltip layer.
     //
     // Tooltips used to be pseudo-elements on the trigger itself. Any ancestor
@@ -225,5 +316,11 @@
         for (const section of sections) watcher.observe(section);
     }
 
-    window.ORP = { reveal, reduce };
+    window.ORP = {
+        reveal,
+        reduce,
+        configureCopyButton,
+        setCopyButtonStatus,
+        copyTextToClipboard,
+    };
 })();

@@ -378,18 +378,16 @@ function showDetail(item) {
     appendReplacementExamples(detailContent, item);
 
     const actions = node("div", "template-detail-actions");
-    const copy = detailActionButton("Copy JSON", "button action-button", async () => {
-        try {
-            await navigator.clipboard.writeText(JSON.stringify(item.copyPayload || { presence: item.template.presence }, null, 4));
-            copy.textContent = "Copied";
-            copy.classList.add("is-copied");
-        } catch {
-            copy.textContent = "Copy failed";
-            copy.classList.remove("is-copied");
-        }
+    const copy = detailActionButton("", "button action-button", async () => {
+        await window.ORP?.copyTextToClipboard?.(
+            copy,
+            JSON.stringify(item.copyPayload || { presence: item.template.presence }, null, 4),
+        );
     });
-    copy.setAttribute("aria-label", "Copy the paste-ready config JSON for discord-config.json");
-    copy.dataset.tooltip = "Copy the presence and replacement settings for discord-config.json";
+    window.ORP?.configureCopyButton?.(copy, "Copy JSON", {
+        ariaLabel: "Copy the paste-ready config JSON for discord-config.json",
+        tooltip: "Copy the presence and replacement settings for discord-config.json",
+    });
 
     const download = node("a", "button action-button", "Download full template");
     download.href = item.downloadUrl;
@@ -456,14 +454,7 @@ function openJsonDialog(item) {
 }
 
 async function copyJsonPayload(button, payload) {
-    try {
-        await navigator.clipboard.writeText(payload);
-        button.textContent = "Copied";
-        button.classList.add("is-copied");
-    } catch {
-        button.textContent = "Copy failed";
-        button.classList.remove("is-copied");
-    }
+    await window.ORP?.copyTextToClipboard?.(button, payload);
 }
 
 function closeDetail() {
@@ -834,6 +825,10 @@ compareOpen.addEventListener("click", openCompare);
 compareClear.addEventListener("click", clearCompare);
 detailClose.addEventListener("click", closeDetail);
 jsonDialogClose?.addEventListener("click", () => jsonDialog.close());
+window.ORP?.configureCopyButton?.(jsonDialogCopy, "Copy JSON", {
+    ariaLabel: "Copy the displayed config JSON",
+    tooltip: "Copy the displayed presence and replacement settings",
+});
 jsonDialogCopy?.addEventListener("click", () => copyJsonPayload(jsonDialogCopy, jsonDialogPayload));
 
 jsonDialog?.addEventListener("click", (event) => {
@@ -843,19 +838,12 @@ jsonDialog?.addEventListener("click", (event) => {
 copyInstructionsButton?.addEventListener("click", async () => {
     const source = document.querySelector("#ai-contribution-instructions");
     if (!source) return;
-    const original = copyInstructionsButton.textContent;
-    try {
-        await navigator.clipboard.writeText(source.textContent.trim());
-        copyInstructionsButton.textContent = "Copied";
-        copyInstructionsButton.classList.add("is-copied");
-    } catch {
-        copyInstructionsButton.textContent = "Copy failed";
-        copyInstructionsButton.classList.remove("is-copied");
-    }
-    setTimeout(() => {
-        copyInstructionsButton.textContent = original;
-        copyInstructionsButton.classList.remove("is-copied");
-    }, 1800);
+    await window.ORP?.copyTextToClipboard?.(copyInstructionsButton, source.textContent.trim());
+});
+
+window.ORP?.configureCopyButton?.(copyInstructionsButton, "Copy AI contribution instructions", {
+    ariaLabel: "Copy AI contribution instructions",
+    tooltip: "Copy the template contribution instructions",
 });
 
 compareDialog.addEventListener("close", () => {
