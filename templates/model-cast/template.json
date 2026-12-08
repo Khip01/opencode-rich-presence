@@ -1,0 +1,120 @@
+{
+    "schemaVersion": 1,
+    "id": "model-cast",
+    "name": "Model Cast",
+    "version": "1.0.0",
+    "author": {
+        "name": "Khip01",
+        "github": "Khip01"
+    },
+    "origin": "human",
+    "license": "MIT",
+    "description": "Puts the model and effort first, then shows a live context bar, token count, prompt count, and spend, with playful aliases for selected model names.",
+    "compatibleWith": ">=3.7.0",
+    "replacements": [
+        {
+            "vars": ["modelName"],
+            "from": "* Free*",
+            "to": ""
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*free*",
+            "to": ""
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Claude*",
+            "to": "😎 Klawde"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Minimax*",
+            "to": "🤓 Minimek"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Deepseek*",
+            "to": "🐳 Dipsik"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Muse Spark*",
+            "to": "🦙 Muse Mark"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Contributor*",
+            "to": "Cont."
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Glm*",
+            "to": "🍒 GLM"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Grok*",
+            "to": "🪐 Grok Mas Elon"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Qwen*",
+            "to": "👸🏼💐 Qwen"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Mimo*",
+            "to": "🍊 xiao-MiMo"
+        },
+        {
+            "vars": ["modelName"],
+            "from": "*Gpt*",
+            "to": "🏛️ GPT"
+        }
+    ],
+    "presence": {
+        "details": "{modelName}{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+        "state": "{state}  - {contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}",
+        "largeImageText": "Context: {context} / {contextLimit} tokens",
+        "smallImageText": "Provider: {provider}",
+        "byState": {
+            "Waiting for command": {
+                "details": "{modelName} is Complete!{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            },
+            "Working": {
+                "details": "{modelName} is Working{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            },
+            "Thinking": {
+                "details": "{modelName} is Thinking{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            },
+            "Typing": {
+                "details": "{modelName} is Typing{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            },
+            "Asking": {
+                "details": "{modelName} is Asking{{#if effort}} · {effortCapital} effort{{/if}} ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            },
+            "Compaction": {
+                "details": "{modelName} is Compacting the context · ({mode})",
+                "state": "{contextBar} {contextCompact} tok  · {prompts} prmpts {{#if cost == \"free\"}}  · $0 spent{{else}}  · {costCompact} spent{{/if}}"
+            }
+        },
+        "idle": {
+            "details": "{modelName|OpenCode} ({mode|standby})  · $0 spent",
+            "state": "Completed!  · {contextCompact|0}/{contextLimitCompact|0} tok  · {prompts|0} prmpts",
+            "largeImageText": "Context: {context|0} / {contextLimit|0} tokens",
+            "smallImageText": "Provider: {provider|Local}"
+        },
+        "home": {
+            "details": "OpenCode",
+            "state": "Ready",
+            "largeImageText": "OpenCode",
+            "smallImageText": "Waiting..."
+        }
+    }
+}
