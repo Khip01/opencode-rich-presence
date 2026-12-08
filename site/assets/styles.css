@@ -467,8 +467,9 @@ p {
 .template-browser .tpl-list-grid {
     align-content: start;
     grid-auto-rows: max-content;
+    margin: var(--s4) 0;
     overflow: visible;
-    padding: var(--s5) var(--s5) var(--s3);
+    padding: var(--s5);
     scrollbar-gutter: auto;
 }
 
@@ -586,8 +587,8 @@ p {
 
 @media (min-width: 1260px) {
     .template-workspace {
-        height: min(820px, calc(100dvh - var(--topbar) - var(--s5)));
-        min-height: 620px;
+        height: min(820px, calc(100dvh - var(--topbar) - var(--s5) - var(--s5)));
+        min-height: min(620px, calc(100dvh - var(--topbar) - var(--s5) - var(--s5)));
         overflow: hidden;
     }
 
