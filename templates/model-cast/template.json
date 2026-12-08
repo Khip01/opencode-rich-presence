@@ -2,14 +2,14 @@
     "schemaVersion": 1,
     "id": "model-cast",
     "name": "Model Cast",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {
         "name": "Khip01",
         "github": "Khip01"
     },
     "origin": "human",
     "license": "MIT",
-    "description": "Puts the model and effort first, then shows a live context bar, token count, prompt count, and spend, with playful aliases for selected model names.",
+    "description": "Puts the model and effort first, then shows a live context bar, token count, prompt count, and spend, while trimming free-tier suffixes from model names.",
     "compatibleWith": ">=3.7.0",
     "replacements": [
         {
@@ -21,56 +21,6 @@
             "vars": ["modelName"],
             "from": "*free*",
             "to": ""
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Claude*",
-            "to": "😎 Klawde"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Minimax*",
-            "to": "🤓 Minimek"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Deepseek*",
-            "to": "🐳 Dipsik"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Muse Spark*",
-            "to": "🦙 Muse Mark"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Contributor*",
-            "to": "Cont."
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Glm*",
-            "to": "🍒 GLM"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Grok*",
-            "to": "🪐 Grok Mas Elon"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Qwen*",
-            "to": "👸🏼💐 Qwen"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Mimo*",
-            "to": "🍊 xiao-MiMo"
-        },
-        {
-            "vars": ["modelName"],
-            "from": "*Gpt*",
-            "to": "🏛️ GPT"
         }
     ],
     "presence": {
