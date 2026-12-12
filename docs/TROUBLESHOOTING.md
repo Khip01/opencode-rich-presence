@@ -65,6 +65,12 @@ Tag reference:
 | `daemon` | Plugin-side daemon connection events (spawn, connect, disconnect). |
 | `check` | Periodic SDK poll (every 5s). High frequency is normal; this catches events the stream missed. |
 
+Note (since v3.7.1): unchanged periodic pushes are de-duplicated in
+the plugin before logging, so silence on the 5 second tick is
+expected; `template` and `push` lines appear when the rendered
+payload actually changes. The log itself is bounded (10 MB cap,
+one `.prev` backup, lines older than 7 days pruned).
+
 ### "I fired a message but Discord did not update"
 
 You are running Phase 2. Check the activity log:
@@ -233,7 +239,16 @@ grep -n -A2 -B2 'opencode-rich-presence' \\
 
 ### "Activity log is huge / has grown forever"
 
-Rotate it via:
+Since v3.7.1 this should not happen: the log rotates automatically
+at 10 MB to a single `.prev` backup (replacing the previous backup,
+so at most two files totaling about 20 MB exist), lines older than
+7 days are pruned at startup and at rotation, and unchanged
+periodic pushes are de-duplicated before logging. The bounds can be
+overridden with `ORP_ACTIVITY_LOG_MAX_BYTES` and
+`ORP_ACTIVITY_LOG_MAX_AGE_DAYS`.
+
+If you are still on v3.7.0 or older and already have a huge log,
+rotate it once via:
 
 ```bash
 opencode-rpc restart     # renames activity log to .prev
@@ -245,7 +260,8 @@ Or manually:
 mv ~/.config/opencode/presence-activity.log ~/.config/opencode/presence-activity.log.prev
 ```
 
-The next OpenCode launch starts a fresh log.
+The next OpenCode launch starts a fresh log. Then update to
+v3.7.1 or newer so the bounded retention takes over.
 
 ### "V2 presence stays on Working / 0 tokens / old prompt count"
 
@@ -531,13 +547,13 @@ provided, so it can fail with the same 403.
 
 1. Wait and retry, or pin a known release:
    ```bash
-   ORP_VERSION=v3.7.0 bash install.sh
+   ORP_VERSION=v3.7.1 bash install.sh
    ```
 2. Manual fallback: download the release tarball directly from
    [GitHub Releases](https://github.com/Khip01/opencode-rich-presence/releases/latest),
    then install it:
    ```bash
-   npm install -g ./opencode-rich-presence-v3.7.0.tgz
+   npm install -g ./opencode-rich-presence-v3.7.1.tgz
    opencode-rpc install
    opencode service restart
    ```
@@ -590,7 +606,7 @@ This can happen immediately after install, or after a reboot / npm
 cache cleanup:
 
 ```
-$ npm install -g 'Khip01/opencode-rich-presence#v3.7.0'
+$ npm install -g 'Khip01/opencode-rich-presence#v3.7.1'
 added 1 package in 4s
 
 $ opencode-rpc
@@ -645,12 +661,12 @@ ls -la "$(npm root -g)/opencode-rich-presence"
     ```bash
     # Download from: https://github.com/Khip01/opencode-rich-presence/releases/latest
     # File name: opencode-rich-presence-v<version>.tgz
-    npm install -g ./opencode-rich-presence-v3.7.0.tgz
+    npm install -g ./opencode-rich-presence-v3.7.1.tgz
     ```
 3. Verify:
    ```bash
    opencode-rpc version
-   # Expected: opencode-rich-presence v3.7.0 (stable)
+   # Expected: opencode-rich-presence v3.7.1 (stable)
    ```
 
 **Why `opencode-rpc update --ref <tag>` does not help on a fresh
@@ -711,7 +727,7 @@ from
 [GitHub Releases](https://github.com/Khip01/opencode-rich-presence/releases/latest):
 
 ```bash
-npm install -g ./opencode-rich-presence-v3.7.0.tgz
+npm install -g ./opencode-rich-presence-v3.7.1.tgz
 ```
 
 **Check 2: PowerShell execution policy**

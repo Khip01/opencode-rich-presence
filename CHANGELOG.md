@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.1] - 2026-12-12
+
 ### Fixed
 
 - **Activity log no longer grows without bound**: `presence-activity.log`
@@ -1719,7 +1721,8 @@ v1.0.0 is preserved as `opencode-rich-presence-v1.0.0-legacy-linux-only` on the 
 - Configurable via `discord-config.json` + env vars.
 - Documentation: README, SETUP, ARCHITECTURE, CUSTOMIZATION, TROUBLESHOOTING.
 
-[Unreleased]: https://github.com/Khip01/opencode-rich-presence/compare/v3.7.0...HEAD
+[Unreleased]: https://github.com/Khip01/opencode-rich-presence/compare/v3.7.1...HEAD
+[3.7.1]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v3.7.1
 [3.7.0]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v3.7.0
 [2.0.7]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v2.0.7
 [2.1.0]: https://github.com/Khip01/opencode-rich-presence/releases/tag/v2.1.0

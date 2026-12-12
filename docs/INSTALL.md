@@ -1,6 +1,6 @@
 # Installation Guide
 
-Detailed setup for `opencode-rich-presence` v3.7.0 and compatible v3.x
+Detailed setup for `opencode-rich-presence` v3.7.1 and compatible v3.x
 releases.
 
 ## Prerequisites
@@ -41,7 +41,7 @@ set up the local plugin and config. Pin to a specific version:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Khip01/opencode-rich-presence/main/install.sh \
-  | ORP_VERSION=v3.7.0 bash
+  | ORP_VERSION=v3.7.1 bash
 ```
 
 If you do not have `curl`, replace it with `wget -qO- <url>` or
@@ -60,7 +60,7 @@ use the manual tarball install in path B.
    The tarball name is `opencode-rich-presence-v<version>.tgz`.
 2. Install it:
    ```bash
-   npm install -g ./opencode-rich-presence-v3.7.0.tgz
+   npm install -g ./opencode-rich-presence-v3.7.1.tgz
    ```
 3. Continue with Step 2 below (`opencode-rpc install`).
 
@@ -71,7 +71,7 @@ upgrade without manually downloading a tarball:
 
 ```bash
 opencode-rpc update                    # latest stable release tag
-opencode-rpc update --ref v3.7.0       # pin to a specific tag
+opencode-rpc update --ref v3.7.1       # pin to a specific tag
 opencode-rpc update --dev main         # latest commit on main (developer)
 opencode-rpc update --ref <branch>     # a feature branch you want to test
 opencode-rpc update --repo fork/repo   # install from a fork instead
@@ -287,8 +287,10 @@ If something looks wrong after install:
    the config (App ID masked), the daemon IPC/PID status, and
    the last 30 entries of the activity log.
 2. For real-time monitoring: `tail -f
-   ~/.config/opencode/presence-activity.log`. The log records every
-   event the plugin sees, every daemon message, and every push
-   attempt.
+   ~/.config/opencode/presence-activity.log`. The log records the
+   events the plugin sees, daemon messages, and every push whose
+   rendered payload changed (unchanged periodic pushes are
+   de-duplicated since v3.7.1). It is bounded: it rotates at 10 MB
+   to a single `.prev` backup and prunes lines older than 7 days.
 3. For the full diagnostic checklist and known root causes, see
    [`TROUBLESHOOTING.md`](./TROUBLESHOOTING.md).

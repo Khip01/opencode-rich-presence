@@ -474,7 +474,7 @@ CLI is zero-dependency (built-in `readline/promises` for confirmations).
 | Concern | Linux | macOS | Windows |
 |---------|-------|-------|---------|
 | Config dir | `~/.config/opencode/` | `~/.config/opencode/` | `%USERPROFILE%\.config\opencode\` |
-| Activity log | `~/.config/opencode/presence-activity.log` (append-only) | same | same |
+| Activity log | `~/.config/opencode/presence-activity.log` (append-only, size- and age-bounded) | same | same |
 | Debug log | `/tmp/opencode-rich-presence-debug.log` | `/var/folders/.../T/opencode-rich-presence-debug.log` | `%TEMP%\opencode-rich-presence-debug.log` |
 | Daemon IPC | Unix socket `~/.config/opencode/.opencode-rich-presence.sock` | Unix socket same | Named pipe `\\.\pipe\opencode-rich-presence-<userhash>` |
 | Discord IPC | Unix socket `/run/user/1000/discord-ipc-0` | Unix socket `/tmp/discord-ipc-0` | Named pipe `\\.\pipe\discord-ipc-N` (ids 0-9, both `\\.\pipe\` and `\\?\pipe\` forms) |

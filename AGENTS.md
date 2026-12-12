@@ -9,13 +9,13 @@ need to navigate this codebase safely.
 
 - **Plugin name**: `opencode-rich-presence`
 - **CLI command**: `opencode-rpc`
-- **Latest version**: v3.7.0 (the v3 daemon-based push
+- **Latest version**: v3.7.1 (the v3 daemon-based push
   architecture). v3 adds the daemon architecture that holds a
   single Discord connection for the whole machine; OpenCode
   plugin instances connect to it via the local IPC endpoint and
   forward their rendered presence payload.
-- **Latest stable release on `main`**: v3.7.0 (tag
-  `v3.7.0`). `redesign/v3-daemon` has been merged into
+- **Latest stable release on `main`**: v3.7.1 (tag
+  `v3.7.1`). `redesign/v3-daemon` has been merged into
   `main`. v3 uses the daemon architecture that holds a single
   Discord connection for the whole machine.
 - **Legacy stable (v2.x)**: v2.1.1 (tag `v2.1.1`). Still tagged
@@ -38,7 +38,7 @@ need to navigate this codebase safely.
   `NPM_TOKEN` secret enables auto-publish to npmjs.com on
   tagged releases.
 - **Repository**: github.com/Khip01/opencode-rich-presence
-- **Default branch**: `main` (currently v3.7.0)
+- **Default branch**: `main` (currently v3.7.1)
 - **Active dev branch**: `main` (v3 redesign merged from
   `redesign/v3-daemon`)
 - **Plugin author Discord App ID** (default fallback in
@@ -144,7 +144,8 @@ socket refused to write (3 attempts, see "Known Bugs").
 
 ## Activity Log (Phase 1's primary diagnostic surface)
 
-`~/.config/opencode/presence-activity.log`. Append-only. Format:
+`~/.config/opencode/presence-activity.log`. Append-only but bounded
+(see Activity Log Rotation below). Format:
 
 ```
 [2026-07-05 14:30:25.789] [pid 12345] [tag] message
@@ -189,9 +190,9 @@ a local tarball. This sidesteps npm v11's git-dep symlink bug.
 | Audience | Command |
 |----------|---------|
 | End user (fresh install, stable) | `curl -fsSL https://raw.githubusercontent.com/Khip01/opencode-rich-presence/main/install.sh \| bash` |
-| End user (pin to a specific version) | `curl ... \| ORP_VERSION=v3.7.0 bash` |
+| End user (pin to a specific version) | `curl ... \| ORP_VERSION=v3.7.1 bash` |
 | End user (auto-resolve latest stable, requires existing install) | `opencode-rpc update` |
-| User (upgrade, v3 release) | `opencode-rpc update --ref v3.7.0 && opencode-rpc install` |
+| User (upgrade, v3 release) | `opencode-rpc update --ref v3.7.1 && opencode-rpc install` |
 | Developer (v3 main branch, requires existing install) | `opencode-rpc update --dev main && opencode-rpc install` |
 | Developer (track a branch, requires existing install) | `opencode-rpc update --dev <branch> && opencode-rpc install` |
 | Developer (specific commit SHA, requires existing install) | `opencode-rpc update --ref <sha> && opencode-rpc install` |
@@ -232,7 +233,7 @@ The CLI commands are:
    for switching back from --dev mode.
 4. `opencode-rpc update --dev [BRANCH]`: developer-only upgrade.
      Installs the latest commit on BRANCH (defaults to `main`,
-     which is currently v3.7.0).
+     which is currently v3.7.1).
 5. `opencode-rpc update --ref REF`: install a specific git ref
    (tag, branch, or commit SHA). Works for any ref including short
    SHAs (`--ref 471ce94`) and full SHAs.
@@ -395,8 +396,9 @@ multiple OpenCode instances run: each instance writes its own file,
 and they never overwrite each other.
 
 `opencode-rpc info` lists all per-instance state files it finds.
-The activity log (shared, append-only) is the unified diagnostic
-surface; the per-instance state files are snapshots of one process.
+The activity log (shared, append-only but bounded) is the unified
+diagnostic surface; the per-instance state files are snapshots of
+one process.
 
 ### Daemon Lifecycle (Phase 2)
 

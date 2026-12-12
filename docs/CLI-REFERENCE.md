@@ -8,7 +8,7 @@ All commands work the same on Linux, macOS, and Windows. Output below
 shows real examples captured from the CLI.
 
 This reference documents both the v2.x line and the v3 line (the current
-stable release is v3.7.0; v3 uses the daemon-based Discord push plus the
+stable release is v3.7.1; v3 uses the daemon-based Discord push plus the
 activity log as the diagnostic surface). Where
 the commands behave differently between versions, the difference is
 called out in each section.
@@ -26,7 +26,7 @@ show just the version (no suffix).
 
 ```
 $ opencode-rpc version
-opencode-rich-presence v3.7.0 (stable)
+opencode-rich-presence v3.7.1 (stable)
 ```
 
 ```
@@ -76,12 +76,12 @@ Options (update):
                    hits a npm v11 bug that installs the package without
                    bin symlinks (the opencode-rpc command would be missing).
                    Examples:
-                      opencode-rpc update --ref v3.7.0
+                      opencode-rpc update --ref v3.7.1
                      opencode-rpc update --ref <branch-name>
                      opencode-rpc update --ref 6664bfb
                      opencode-rpc update --ref 471ce940ba316180fa08617dcb04ee1b59599e7f
   --dev [BRANCH]   Install latest commit on BRANCH (defaults to `main`,
-                    which is currently v3.7.0). Combine with --repo for
+                    which is currently v3.7.1). Combine with --repo for
                    forks.
   --repo OWNER/REPO  Install from a fork instead of the upstream repo.
                      Combine with --dev, --stable, or --ref:
@@ -94,16 +94,16 @@ Installation (one-time):
 
   # Pin to a specific version:
   curl -fsSL https://raw.githubusercontent.com/Khip01/opencode-rich-presence/main/install.sh \
-     | ORP_VERSION=v3.7.0 bash
+     | ORP_VERSION=v3.7.1 bash
 
   # Manual tarball install (any platform):
   # Download from https://github.com/Khip01/opencode-rich-presence/releases/latest
-   npm install -g ./opencode-rich-presence-v3.7.0.tgz
+   npm install -g ./opencode-rich-presence-v3.7.1.tgz
 
   # After install, set up the OpenCode plugin symlink + config:
   opencode-rpc install
 
-    # Why not `npm install -g Khip01/opencode-rich-presence#v3.7.0`?
+    # Why not `npm install -g Khip01/opencode-rich-presence#v3.7.1`?
   # npm v11 has a bug installing global git deps: the package appears
   # to install (npm reports "added 1 package") but the opencode-rpc
   # binary is missing (`zsh: command not found: opencode-rpc`).
@@ -244,8 +244,10 @@ to Discord. Does NOT touch Discord Desktop.
 **v3 (Phase 2 daemon):** Kills the daemon (SIGTERM, then SIGKILL
 after a short grace), clears the PID file and any stale socket, and
 rotates the activity log (renames `presence-activity.log` to
-`presence-activity.log.prev`) so the next session starts with a
-clean history. The next OpenCode `chat.message` spawns a fresh
+`presence-activity.log.prev`, replacing any previous backup so only
+one generation is kept) so the next session starts with a clean
+history. The log also rotates automatically at 10 MB and prunes
+lines older than 7 days (since v3.7.1). The next OpenCode `chat.message` spawns a fresh
 daemon. Does NOT touch Discord Desktop.
 
 ```
@@ -367,7 +369,7 @@ Upgrades the installed package. Five modes:
 | Mode | What it does |
 |------|--------------|
 | default | Compare current version against latest stable release tag. If newer, install. |
-| `--dev [BRANCH]` | Skip version check. Install latest commit on BRANCH. Defaults to `main`, which is currently v3.7.0. |
+| `--dev [BRANCH]` | Skip version check. Install latest commit on BRANCH. Defaults to `main`, which is currently v3.7.1. |
 | `--stable` | Skip version check. Install latest stable release tag. |
 | `--ref REF` | Install a specific git ref: tag, branch, or commit SHA. Supports any ref including short SHAs (`6664bfb`) and full SHAs (`6664bfb0ba316180fa08617dcb04ee1b59599e7f`). |
 | `--repo OWNER/REPO` | Install from a fork instead of the upstream repo. Combine with `--dev`, `--stable`, or `--ref`. |
@@ -431,7 +433,7 @@ Restart OpenCode to load the new build.
 ```
 
 `--dev` without a branch name defaults to `main`, which is
-currently v3.7.0.
+currently v3.7.1.
 
 **Example: install a specific branch**
 
@@ -452,7 +454,7 @@ Restart OpenCode to load the new build.
 ```
 
 `--ref` works with any git ref the repo exposes: a tag
-(`--ref v3.7.0`), a branch (`--ref redesign/v3-daemon`), a
+(`--ref v3.7.1`), a branch (`--ref redesign/v3-daemon`), a
 short commit SHA (`--ref 6664bfb`), or a full commit SHA
 (`--ref 6664bfb0ba316180fa08617dcb04ee1b59599e7f`). The channel
 label written to the `.install-channel` marker is inferred from the
