@@ -71,6 +71,7 @@ import {
 import { DiscordIPC } from "./discord-ipc.mjs";
 import { retryClearActivity } from "./clear-presence.mjs";
 import { readState } from "../shared/presence-state.js";
+import { noteActivityBytes } from "../shared/logger.js";
 import { isPidAlive, unlinkSocketPath } from "../shared/daemon-liveness.js";
 
 const CONNECT_TIMEOUT_MS = 30000;
@@ -161,7 +162,13 @@ let displayedPid = null;
 function logToFile(...args) {
     const line = `[daemon ${process.pid}] ${args.join(" ")}`;
     try { appendFileSync(DEBUG_LOG, line + "\n"); } catch {}
-    try { appendFileSync(ACTIVITY_LOG, `[${new Date().toISOString().replace("T", " ").replace("Z", "")}] [pid ${process.pid}] [daemon] ${args.join(" ")}\n`); } catch {}
+    try {
+        const activityLine = `[${new Date().toISOString().replace("T", " ").replace("Z", "")}] [pid ${process.pid}] [daemon] ${args.join(" ")}\n`;
+        appendFileSync(ACTIVITY_LOG, activityLine);
+        // The daemon appends directly, bypassing logger.activity(), so
+        // feed the same counter that drives size-based rotation.
+        noteActivityBytes(Buffer.byteLength(activityLine));
+    } catch {}
     // stderr is piped to the parent plugin process (see daemon-spawner.js
     // `stdio: ["ignore", "ignore", "pipe"]`). When the parent opencode
     // process exits, the pipe closes. Writing to a closed pipe throws

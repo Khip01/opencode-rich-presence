@@ -35,8 +35,15 @@ import { DaemonClient } from "./daemon-client.js";
 // display.
 //
 // Every render is logged with both the source template and the
-// resolved output so the user can verify what we sent to the daemon.
-export function renderPresence(session, config) {
+// resolved output so the user can verify what we sent to the daemon,
+// unless the caller opts out for dedup purposes (see pushFingerprint):
+// `options.onTemplateLog` receives the log message instead of writing
+// it, and `options.logTemplate === false` drops it entirely. push()
+// uses the callback form so it can render silently, fingerprint the
+// result, and only emit the template line when the payload actually
+// changed; the 5s periodic push and repeated SDK events otherwise
+// produced identical log lines indefinitely.
+export function renderPresence(session, config, options = {}) {
     if (!config) return null;
     // A session in "Waiting for command" is NOT idle: it is a real
     // session that just finished generating, and it carries real
@@ -64,12 +71,15 @@ export function renderPresence(session, config) {
     const largeImageText = truncate(renderTemplate(litSrc, vars), 128);
     const smallImageText = sitSrc ? truncate(renderTemplate(sitSrc, vars), 128) : undefined;
 
-    activity(
-        "template",
+    const templateLogMessage =
         `sid=${sid} ` +
         `details="${detailsSrc}" -> "${details}" ` +
-        `state="${stateSrc}" -> "${state}"`,
-    );
+        `state="${stateSrc}" -> "${state}"`;
+    if (typeof options.onTemplateLog === "function") {
+        options.onTemplateLog(templateLogMessage);
+    } else if (options.logTemplate !== false) {
+        activity("template", templateLogMessage);
+    }
 
     return {
         details,
@@ -78,6 +88,46 @@ export function renderPresence(session, config) {
         largeImageText,
         smallImageText,
     };
+}
+
+// ─── Push dedup ─────────────────────────────────────────────────────────
+//
+// The daemon already fingerprint-dedups what it sends to Discord, but
+// that happens after the plugin has rendered, logged, and sent. The
+// plugin needs the same guard for its own logging and socket traffic:
+// the 5s periodic push re-rendered and re-logged an unchanged payload
+// forever (about 650 bytes of activity log per tick), and every SDK
+// event did the same. push() in the plugin entries renders silently,
+// fingerprints, and skips the template/would-push/sent log lines and
+// the socket send when nothing user-visible changed.
+//
+// The fingerprint includes the session ID (a switch to another session
+// with coincidentally identical text must still be sent once, so the
+// daemon's displayed-instance pick stays accurate) and the enabled
+// flag (toggling presence on must re-send even if the text is the
+// same). It is remembered only after a successful send (or when no
+// send was needed because presence is disabled), so a failed send is
+// retried on the next tick. A fresh daemon connection resets it via
+// ensureConnected(), since the new daemon has no payload yet.
+let lastPushFingerprint = null;
+
+export function resetPushFingerprint() {
+    lastPushFingerprint = null;
+}
+
+export function pushFingerprint(session, rendered, presenceEnabled) {
+    const enabledTag = presenceEnabled ? "on" : "off";
+    if (!session) return `clear|${enabledTag}`;
+    if (!rendered) return null;
+    return `${session.sessionID ?? "?"}|${enabledTag}|${rendered.details || ""}||${rendered.state || ""}`;
+}
+
+export function isDuplicatePush(fingerprint) {
+    return fingerprint !== null && fingerprint === lastPushFingerprint;
+}
+
+export function rememberPushFingerprint(fingerprint) {
+    if (fingerprint !== null) lastPushFingerprint = fingerprint;
 }
 
 // Phase 2: log the would-push payload for the activity log. The
@@ -108,6 +158,10 @@ export async function ensureConnected() {
     if (c.isConnected()) return true;
     const ok = await c.connect(process.pid);
     _connected = ok;
+    // A fresh connection means a fresh daemon instance with no payload
+    // from us yet; forget the dedup fingerprint so the next push()
+    // re-sends even if the rendered text is unchanged.
+    if (ok) resetPushFingerprint();
     if (ok) activity("daemon", "connected to daemon");
     else activity("daemon", `connect failed: ${c.lastError || "no daemon"}`);
     return ok;
@@ -142,6 +196,7 @@ export function disconnectFromDaemon() {
     } catch {}
     daemonClient.disconnect();
     _connected = false;
+    resetPushFingerprint();
     activity("daemon", "disconnected");
 }
 

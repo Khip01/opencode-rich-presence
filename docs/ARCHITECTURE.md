@@ -391,9 +391,14 @@ instance. Tags:
 | `daemon` | daemon connection events |
 | `presence` | presence lifecycle (start/stop) |
 
-The activity log is append-only and grows monotonically. The user
-rotates it via `opencode-rpc restart` (renames to `.prev`) or
-manually.
+The activity log is append-only but bounded: it rotates at
+`ACTIVITY_LOG_MAX_BYTES` (default 10 MB) to a single `.prev` backup,
+replacing the previous backup, and lines older than
+`ACTIVITY_LOG_MAX_AGE_MS` (default 7 days) are pruned at startup and
+at rotation. `opencode-rpc restart` also rotates it manually
+(renames to `.prev`, removing any previous backup first). Plugin
+pushes are fingerprint-deduped before logging, so the 5 second
+periodic push stays silent while the rendered payload is unchanged.
 
 ## Config Resolution Order
 

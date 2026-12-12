@@ -456,12 +456,28 @@ exact payload the daemon received.
 
 ### Activity Log Rotation
 
-The activity log is append-only and grows monotonically. The user
-can rotate it manually (truncate, move aside) or via
-`opencode-rpc restart`, which renames `presence-activity.log` to
-`presence-activity.log.prev` so the next OpenCode launch starts
-fresh. The user is responsible for deleting `.prev` when they no
-longer need it.
+The activity log is append-only but bounded (enforced in
+`src/shared/logger.js`, constants in `src/shared/paths.js`):
+
+- **Size**: at `ACTIVITY_LOG_MAX_BYTES` (default 10 MB) the active
+  file rotates to `presence-activity.log.prev`, replacing the
+  previous backup. Exactly one backup generation is kept, so the
+  pair never exceeds 2x the cap (plus per-process check overshoot;
+  each writer stats at most every 64 KB of its own appends).
+- **Age**: lines older than `ACTIVITY_LOG_MAX_AGE_MS` (default
+  7 days) are pruned at startup and at rotation via an atomic
+  temp-file rewrite. Unparseable timestamps are kept.
+- **Manual**: `opencode-rpc restart` rotates immediately, removing
+  any previous `.prev` first (required on Windows).
+
+Why bounded: the 5s periodic push used to re-render and re-log an
+unchanged payload forever (the daemon fingerprint dedup only
+protected Discord, not the log), growing the file ~12 MB/day to
+hundreds of MB within weeks. `push()` now fingerprint-dedupes in
+the plugin before logging/sending (`pushFingerprint` in
+`local-presence.js`); an explicit `session.deleted` clear always
+propagates. Regression coverage:
+`tests/activity-log-retention.mjs`.
 
 ### Environment Variables
 
@@ -482,6 +498,11 @@ longer need it.
 - `ORP_LOCATION_RELOAD_GRACE_MS`: V2 location reload grace period in
   milliseconds (default 5000). A replacement setup arriving during this
   period cancels the pending final Presence stop.
+- `ORP_ACTIVITY_LOG_MAX_BYTES`: activity log size cap before rotation
+  to the single `.prev` backup (default 10485760). Also used by the
+  retention tests to exercise rotation with a small cap.
+- `ORP_ACTIVITY_LOG_MAX_AGE_DAYS`: activity log line retention age;
+  older lines are pruned at startup and rotation (default 7).
 
 ## Build, Test, and Verify
 
@@ -532,6 +553,7 @@ guarantees the test depends on.
 | 41 | Daemon client lifecycle: real mock Discord frames, abrupt disconnect, delayed PID exit, live PID, reconnect debounce, multiple clients, goodbye, daemon reuse (`tests/daemon-lifecycle.mjs`) | ✓ | separate job | inherited | inherited |
 | 42 | Discord IPC write failure: callback and synchronous write errors, one disconnect notification, socket cleanup (`tests/discord-ipc.mjs`) | ✓ | ✓ | inherited | inherited |
 | 43 | Clear retry policy: recovery after failed writes, bounded all-failure path, disconnect stop, thrown error recovery (`tests/clear-presence-retry.mjs`) | ✓ | ✓ | inherited | inherited |
+| 44 | Activity log retention + push dedup: size rotation to one `.prev`, age pruning at startup, silent render, fingerprint duplicate/change/toggle/reset (`tests/activity-log-retention.mjs`) | ✓ | ✓ | inherited | inherited |
 
 ### CI matrix (`.github/workflows/test.yml`)
 

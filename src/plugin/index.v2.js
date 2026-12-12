@@ -22,6 +22,9 @@ import {
 import {
     renderPresence,
     pushPresence,
+    pushFingerprint,
+    isDuplicatePush,
+    rememberPushFingerprint,
     startPresence,
     stopPresence,
     getDaemonClient,
@@ -799,7 +802,7 @@ function createRuntime(ctx, loadedConfig) {
         return client === null;
     }
 
-    function push() {
+    function push(reason = null) {
         try {
             const state = readState();
             presenceEnabled = state.presenceEnabled;
@@ -821,30 +824,53 @@ function createRuntime(ctx, loadedConfig) {
         }
         const session = displayedID ? sessions.get(displayedID) ?? null : null;
         let rendered = null;
+        // Render silently first: the template log line is captured, not
+        // written, until the fingerprint check below decides this
+        // payload is actually new. Without this, the 5s periodic push
+        // and every SDK event re-logged an unchanged payload forever
+        // (the daemon-side fingerprint dedup only protects Discord,
+        // not this log or the socket traffic).
+        let pendingTemplateLog = null;
         try {
-            rendered = renderPresence(session, config);
+            rendered = renderPresence(session, config, {
+                onTemplateLog: (message) => { pendingTemplateLog = message; },
+            });
         } catch (error) {
             log(`render failed: ${error?.message || error}`);
             return;
         }
+        const fingerprint = pushFingerprint(session, rendered, presenceEnabled);
+        // An explicit session deletion always propagates its clear to
+        // the daemon, even if a clear was already sent during a reload
+        // transition moments earlier: deletion is a rare lifecycle
+        // event, not periodic spam, and the daemon must re-evaluate
+        // its picker against the post-delete state.
+        if (isDuplicatePush(fingerprint) && reason !== "session.deleted") return;
+        if (pendingTemplateLog) activity("template", pendingTemplateLog);
         pushPresence(rendered);
         forwardEnabled(presenceEnabled);
         // No displayed session (startup with only restored history, or the
         // last session was deleted): tell the daemon to drop this instance's
         // payload so the stale activity is cleared. Never send the empty idle
         // template itself.
+        //
+        // Remember the fingerprint only when the send succeeded (or no
+        // send was needed while disabled), so a failed send retries on
+        // the next tick instead of being deduped away.
+        let sentOk = true;
         if (!session) {
-            if (presenceEnabled) sendStateToDaemon(null, null);
+            if (presenceEnabled) sentOk = sendStateToDaemon(null, null);
         } else if (rendered && presenceEnabled) {
-            sendStateToDaemon(session, rendered);
+            sentOk = sendStateToDaemon(session, rendered);
         }
+        if (sentOk) rememberPushFingerprint(fingerprint);
     }
 
     function commit(reason, shouldPush = true) {
         const previous = displayedID;
         updateDisplay();
         logDisplayChange(previous, reason);
-        if (shouldPush) push();
+        if (shouldPush) push(reason);
     }
 
     function applyLimitsToSessions() {

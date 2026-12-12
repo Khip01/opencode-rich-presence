@@ -27,7 +27,28 @@ export const PRESENCE_STATE = join(OPENCODE_DIR, ".opencode-rich-presence.state.
 // did and what it WOULD have pushed to Discord (Phase 2 adds the actual push).
 // Each entry: [ISO timestamp] [tag] message. Tags let you grep for one kind
 // of event: state transitions, template renders, SDK events, etc.
+//
+// Bounded retention (the log is a diagnostic tail, not an archive): the
+// active file rotates to ACTIVITY_LOG_BACKUP once it exceeds
+// ACTIVITY_LOG_MAX_BYTES, keeping exactly one backup generation, and
+// lines older than ACTIVITY_LOG_MAX_AGE_MS are pruned at startup and at
+// rotation. Enforced in shared/logger.js. Both bounds are overridable
+// via ORP_ACTIVITY_LOG_MAX_BYTES / ORP_ACTIVITY_LOG_MAX_AGE_DAYS (also
+// what the retention tests use to exercise rotation in a small sandbox).
 export const ACTIVITY_LOG = join(OPENCODE_DIR, "presence-activity.log");
+export const ACTIVITY_LOG_BACKUP = `${ACTIVITY_LOG}.prev`;
+
+function envPositiveInt(name, fallback) {
+    const parsed = parseInt(process.env[name] ?? "", 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+export const ACTIVITY_LOG_MAX_BYTES = envPositiveInt(
+    "ORP_ACTIVITY_LOG_MAX_BYTES",
+    10 * 1024 * 1024,
+);
+export const ACTIVITY_LOG_MAX_AGE_MS =
+    envPositiveInt("ORP_ACTIVITY_LOG_MAX_AGE_DAYS", 7) * 24 * 60 * 60 * 1000;
 
 // Phase 2: local IPC endpoint the daemon listens on. OpenCode plugin
 // instances connect here to register themselves and send state updates.

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Activity log no longer grows without bound**: `presence-activity.log`
+  rotates at 10 MB to a single `.prev` backup (replacing the previous
+  backup, so at most two files ever exist) and lines older than 7 days
+  are pruned at startup and at rotation. Bounds are overridable via
+  `ORP_ACTIVITY_LOG_MAX_BYTES` and `ORP_ACTIVITY_LOG_MAX_AGE_DAYS`.
+- **Plugin push dedup stops timer log spam**: the 5 second periodic
+  push and repeated SDK events re-rendered and re-logged an unchanged
+  payload forever (about 650 bytes per tick; roughly 12 MB/day on the
+  author's machine). `push()` now fingerprints the rendered payload in
+  the plugin process and skips the template/would-push/sent log lines
+  and the socket send when nothing user-visible changed. Explicit
+  `session.deleted` clears always propagate.
+
 ## [3.7.0] - 2026-12-07
 
 Minor release. Adds a shared presence template catalog, a project website, and

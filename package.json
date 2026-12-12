@@ -8,7 +8,7 @@
     "opencode-rpc": "./bin/opencode-rpc.js"
   },
   "scripts": {
-    "test": "node tests/phase1-harness.mjs && node tests/phase2-harness.mjs && node tests/phase2-v2-harness.mjs && node tests/daemon-lifecycle.mjs && node tests/discord-ipc.mjs && node tests/clear-presence-retry.mjs && node tests/template-selection.mjs && node tests/model-name-style.mjs && node tests/model-effort.mjs && node tests/replacements.mjs && node tests/presence-toggle.mjs && node tests/v2-entry.mjs && node tests/tui-heartbeat.mjs && node tests/win-path.mjs && node tests/presence-gc.mjs && node tests/template-catalog.mjs && node tests/cli-lifecycle.mjs",
+    "test": "node tests/phase1-harness.mjs && node tests/phase2-harness.mjs && node tests/phase2-v2-harness.mjs && node tests/daemon-lifecycle.mjs && node tests/discord-ipc.mjs && node tests/clear-presence-retry.mjs && node tests/template-selection.mjs && node tests/model-name-style.mjs && node tests/model-effort.mjs && node tests/replacements.mjs && node tests/presence-toggle.mjs && node tests/v2-entry.mjs && node tests/tui-heartbeat.mjs && node tests/win-path.mjs && node tests/presence-gc.mjs && node tests/template-catalog.mjs && node tests/cli-lifecycle.mjs && node tests/activity-log-retention.mjs",
     "test:phase1": "node tests/phase1-harness.mjs",
     "test:phase2": "node tests/phase2-harness.mjs",
     "test:phase2-v2": "node tests/phase2-v2-harness.mjs",

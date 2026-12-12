@@ -39,6 +39,10 @@ export async function restart() {
         try {
             const { renameSync } = await import("node:fs");
             const backup = `${ACTIVITY_LOG}.prev`;
+            // Keep exactly one backup generation: remove the previous
+            // .prev first (required on Windows, where renameSync will
+            // not overwrite an existing destination).
+            try { unlinkSync(backup); } catch {}
             renameSync(ACTIVITY_LOG, backup);
             console.log(`Rotated activity log to ${backup}`);
         } catch (e) {

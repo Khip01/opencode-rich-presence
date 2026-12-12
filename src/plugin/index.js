@@ -29,6 +29,9 @@ import { parseJsonc } from "../shared/jsonc.js";
 import {
     renderPresence,
     pushPresence,
+    pushFingerprint,
+    isDuplicatePush,
+    rememberPushFingerprint,
     startPresence,
     stopPresence,
     getPresenceStatus,
@@ -67,19 +70,38 @@ function scheduleWrite() {
     // what we sent to the daemon (or, in the no-daemon case, what we
     // would have sent).
     const d = displayedSessionID ? sessions.get(displayedSessionID) : null;
-    const rendered = renderPresence(d, config);
-    pushPresence(rendered);
+    // Render silently first, then dedup on the payload fingerprint
+    // before logging or sending. scheduleWrite() fires on every SDK
+    // event, and the periodic activity check calls it too; without the
+    // guard each call re-logged an unchanged payload. The state-file
+    // write below still runs with the fresh render either way, so the
+    // per-instance snapshot stays current. See local-presence.js.
+    let pendingTemplateLog = null;
+    const rendered = renderPresence(d, config, {
+        onTemplateLog: (message) => { pendingTemplateLog = message; },
+    });
+    const fingerprint = pushFingerprint(d, rendered, presenceEnabled);
+    if (!isDuplicatePush(fingerprint)) {
+        if (pendingTemplateLog) activity("template", pendingTemplateLog);
+        pushPresence(rendered);
 
-    // Phase 2: forward to the daemon. The daemon picks the global
-    // most-recently-active session across all instances and pushes to
-    // Discord. If the daemon is not connected, this is a no-op (the
-    // activity log already shows the local render).
-    //
-    // When presence is disabled (`opencode-rpc off`), skip the daemon
-    // send entirely. The local render above still runs so the activity
-    // log keeps showing what would have been pushed.
-    if (rendered && presenceEnabled) {
-        sendStateToDaemon(d, rendered);
+        // Phase 2: forward to the daemon. The daemon picks the global
+        // most-recently-active session across all instances and pushes to
+        // Discord. If the daemon is not connected, this is a no-op (the
+        // activity log already shows the local render).
+        //
+        // When presence is disabled (`opencode-rpc off`), skip the daemon
+        // send entirely. The local render above still runs so the first
+        // would-push after a change keeps showing in the activity log.
+        //
+        // Remember the fingerprint only after a successful send (or
+        // when no send was needed while disabled), so failures retry
+        // on the next call instead of being deduped away.
+        let sentOk = true;
+        if (rendered && presenceEnabled) {
+            sentOk = sendStateToDaemon(d, rendered);
+        }
+        if (sentOk) rememberPushFingerprint(fingerprint);
     }
 
     if (writeTimer) return;
